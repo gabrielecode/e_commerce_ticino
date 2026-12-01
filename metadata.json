@@ -1,0 +1,6 @@
+{
+  "name": "Bottega Ticinese",
+  "description": "E-commerce artigianale ticinese di salse, conserve e oggetti fatti a mano",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
