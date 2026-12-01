@@ -10,15 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --nero: #1C1511;
-      --crema: #F3EADB;
-      --legno: #D9C3A0;
-      --carbone: #3A2C22;
-      --accento: #D2542A;
-      --bianco-caldo: #FFF8EE;
-      --inchiostro: #1A1410;
-      --ocra: #C8922E;
-      --mezzitono: #7A3B22;
+      --nero: #161616;
+      --crema: #F0F0F0;
+      --legno: #CFCECE;
+      --carbone: #313336;
+      --accento: #FF6600;
+      --bianco-caldo: #FFFFFF;
+      --inchiostro: #1A1A1A;
+      --ocra: #A38E82;
+      --mezzitono: #745C49;
       --transition-timing: 450ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -28,42 +28,68 @@
       padding: 0;
     }
 
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
     html {
       scroll-behavior: smooth;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
     }
 
     body {
       background-color: var(--crema);
       color: var(--inchiostro);
       font-family: 'Inter', sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.5;
-      width: 100%;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     .font-anton {
       font-family: 'Anton', sans-serif;
+      font-weight: 400 !important;
+      letter-spacing: 0 !important;
+      line-height: 0.95 !important;
+      padding-bottom: 0.08em !important;
       text-transform: uppercase;
-      letter-spacing: 0;
     }
 
     .text-xl {
       font-size: clamp(100px, 14vw, 150px);
-      line-height: 0.82;
+      line-height: 0.95;
     }
     .text-l {
       font-size: clamp(55px, 7.5vw, 75px);
-      line-height: 0.92;
+      line-height: 0.95;
     }
     .text-m {
       font-size: clamp(34px, 4.5vw, 42px);
-      line-height: 1.05;
+      line-height: 0.95;
     }
     .text-s {
       font-size: clamp(20px, 2.5vw, 24px);
-      line-height: 1.2;
+      line-height: 0.95;
     }
 
     .eyebrow {
@@ -82,9 +108,54 @@
     }
 
     .corpo {
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1.5;
       max-width: 40ch;
+    }
+
+    /* Rimuovi i numeri 01-07 dalle eyebrow, tranne in "Come lavoriamo" e "Come si usa" */
+    section.band-crema:first-of-type .micro-label span:last-child {
+      font-size: 0;
+    }
+    section.band-crema:first-of-type .micro-label span:last-child::after {
+      content: "RACCOLTI E LAVORATI SULLE COLLINE DEL SOPRACENERI";
+      font-size: 11px;
+    }
+
+    #catalogo > div:first-child .micro-label {
+      font-size: 0;
+    }
+    #catalogo > div:first-child .micro-label::after {
+      content: "LA DISPENSA ATTUALE";
+      font-size: 11px;
+    }
+
+    section.band-crema:nth-of-type(3) .micro-label {
+      font-size: 0;
+    }
+    section.band-crema:nth-of-type(3) .micro-label::after {
+      content: "PAROLA A CHI ACQUISTA";
+      font-size: 11px;
+    }
+
+    section.band-nero:nth-of-type(3) .eyebrow {
+      font-size: 0;
+    }
+    section.band-nero:nth-of-type(3) .eyebrow::after {
+      content: "LOGISTICA & FISCALITÀ";
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accento);
+    }
+
+    #faq .micro-label {
+      font-size: 0;
+    }
+    #faq .micro-label::after {
+      content: "CHIARIMENTI UTILI";
+      font-size: 11px;
     }
 
     .reveal-section {
@@ -197,18 +268,12 @@
 
     .full-section {
       width: 100%;
-      padding-left: 24px;
-      padding-right: 24px;
-      padding-top: 120px;
-      padding-bottom: 120px;
+      padding: 120px 48px;
     }
 
-    @media (min-width: 1024px) {
+    @media (max-width: 768px) {
       .full-section {
-        padding-left: 48px;
-        padding-right: 48px;
-        padding-top: 150px;
-        padding-bottom: 150px;
+        padding: 64px 24px;
       }
     }
 
@@ -299,9 +364,10 @@
 </head>
 <body>
 
-  <!-- HEADER TRASPARENTE, NON STICKY (8 LINK TOTALI) -->
-  <header>
-    <nav class="micro-label flex flex-col gap-1.5 reveal-micro">
+  <!-- HEADER -->
+  <header style="position: absolute; top: 0; left: 0; width: 100%; z-index: 50; background: transparent; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; padding: 32px 48px;">
+    <!-- Sinistra: 5 link impilati (Salse, Conserve, Oggetti, Regali, Giornale), 11px maiuscolo, gap 6px -->
+    <nav class="flex flex-col gap-[6px] text-[11px] uppercase tracking-widest font-medium">
       <a href="#catalogo" class="hover-line">/ Salse</a>
       <a href="#catalogo" class="hover-line">/ Conserve</a>
       <a href="#catalogo" class="hover-line">/ Oggetti</a>
@@ -309,76 +375,88 @@
       <a href="#giornale" class="hover-line">/ Giornale</a>
     </nav>
 
+    <!-- Centro: marchio su una riga -->
     <div class="text-center">
-      <a href="#" class="font-anton text-2xl lg:text-3xl tracking-wide hover-line" style="text-decoration:none; color:var(--inchiostro);">
+      <a href="#" class="font-anton text-2xl lg:text-3xl tracking-wide hover-line" style="text-decoration:none; color:var(--inchiostro); white-space: nowrap;">
         BOTTEGA <span style="color: var(--accento);">TICINESE</span>
       </a>
-      <div class="micro-label opacity-70 mt-1 reveal-micro">Artigianato di Bellinzona</div>
     </div>
 
-    <div class="flex items-center justify-end gap-6 micro-label">
-      <div class="hidden xl:flex items-center gap-4 reveal-micro">
-        <a href="#artigiano" class="hover-line">Chi siamo</a>
-        <a href="#spedizioni" class="hover-line">Spedizioni</a>
-        <a href="#faq" class="hover-line">FAQ</a>
-      </div>
-      <button onclick="toggleCarrello()" class="cta-accento" style="padding: 10px 18px;">
+    <!-- Destra: "Chi siamo" e "Carrello (0)" come testo, gap 20px, niente bottone pieno -->
+    <div class="flex items-center justify-end gap-[20px] text-[11px] uppercase tracking-widest font-semibold">
+      <a href="#artigiano" class="hover-line">Chi siamo</a>
+      <button onclick="toggleCarrello()" class="hover-line" style="background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer;">
         Carrello (<span id="cart-count">0</span>)
       </button>
     </div>
   </header>
 
-  <!-- HERO CREMA A TUTTA ALTEZZA -->
-  <section class="reveal-section band-crema relative min-h-screen flex flex-col justify-end pt-40 pb-20 px-6 lg:px-12 overflow-hidden">
-    <div class="absolute top-36 left-12 lg:left-24 w-36 lg:w-52 aspect-[4/5] overflow-hidden z-25 pointer-events-none floating-obj-1">
-      <img src="/public/assets/aistudio/Product_render_of_sauce_jar_b2cf1746_d362fbfc.jpg" alt="Salsa ai Peperoncini" class="w-full h-full object-cover">
+  <!-- HERO -->
+  <section class="reveal-section band-crema relative min-h-[100svh] flex flex-col justify-end pt-36 pb-16 px-6 lg:px-12 overflow-hidden">
+    
+    <!-- Barattolo in alto a destra: height 62vh, object-fit contain, mix-blend-mode multiply, z-index sopra il titolo, sovrapposto alle prime due righe -->
+    <div class="absolute top-20 right-12 lg:right-24 h-[62vh] z-40 pointer-events-none">
+      <img src="/public/assets/aistudio/Product_render_of_sauce_jar_b2cf1746_d362fbfc.jpg" alt="Barattolo simbolo" class="h-full w-auto object-contain" style="mix-blend-mode: multiply;">
     </div>
 
-    <div class="absolute top-32 right-12 lg:right-28 w-40 lg:w-56 aspect-[4/5] overflow-hidden z-25 pointer-events-none floating-obj-2">
-      <img src="/public/assets/aistudio/Jar_of_chestnut_jam_product_adfc850b_25b294e9.jpg" alt="Marmellata di Castagne" class="w-full h-full object-cover">
+    <!-- Badge "Fatto a mano in Ticino": position absolute, 96px, ruotato -6°, fuori dal flusso -->
+    <div class="absolute top-36 right-[38%] z-50 pointer-events-none" style="width: 96px; height: 96px; transform: rotate(-6deg);">
+      <div class="bg-[var(--ocra)] text-[var(--crema)] w-full h-full rounded-full flex items-center justify-center p-2 text-center shadow-xs border border-black/10 text-[10px] font-semibold uppercase tracking-wider">
+        Fatto a mano in Ticino
+      </div>
     </div>
 
-    <div class="absolute top-36 right-1/3 z-30 hidden md:block">
-      <div class="badge-ticino">Fatto a mano in Ticino</div>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end relative z-30 pt-16">
+    <!-- Contenuto in basso: Titolo in basso a sinistra (max-width 60%, 3-4 righe, frase in rosso mattone), Paragrafo in basso a destra (max-width 32ch) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end relative z-30 w-full mt-auto pt-24">
       <div class="lg:col-span-8">
-        <div class="micro-label mb-3 text-[var(--mezzitono)] flex items-center gap-2 reveal-micro">
-          <span class="cerchio-bottega"></span>
-          <span>01 / RACCOLTI E LAVORATI SULLE COLLINE DEL SOPRACENERI</span>
-        </div>
-        <h1 class="font-anton text-l max-w-[62%] reveal-title">
-          CONSERVE TRADIZIONALI E <span style="color: var(--accento);">OGGETTI IN LEGNO</span> NATI DALLA TERRA.
+        <h1 class="font-anton uppercase text-left" style="font-size: clamp(44px, 5.2vw, 68px); max-width: 60%;">
+          Conserve tradizionali e <span style="color: var(--accento);">oggetti in legno massello</span> nati dalla terra.
         </h1>
       </div>
-      <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-end reveal-micro">
-        <p class="corpo text-left lg:text-right mb-6 opacity-90">
-          Piccoli lotti stagionali preparati nei paioli di rame. Senza scorciatoie chimiche, rispettando i tempi lenti che le valli ticinesi pretendono.
+      <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-end text-left lg:text-right pb-2">
+        <p class="corpo opacity-90" style="max-width: 32ch;">
+          Piccoli lotti stagionali preparati nei paioli di rame senza scorciatoie chimiche.
         </p>
-        <a href="#catalogo" class="cta-accento">Dispensa</a>
       </div>
     </div>
   </section>
 
-  <!-- 1) STRISCIA SCORREVOLE LENTA DI ETIQUETTE (NERO) -->
-  <section class="reveal-section band-nero py-6 overflow-hidden select-none">
-    <div class="marquee-container micro-label tracking-[0.2em]" style="white-space: nowrap;">
-      <span class="flex items-center">SALSE <span class="cerchio-piccolo"></span> CONSERVE <span class="cerchio-piccolo"></span> MOSTARDE <span class="cerchio-piccolo"></span> MIELI <span class="cerchio-piccolo"></span> TAGLIERE <span class="cerchio-piccolo"></span> REGALI</span>
-      <span class="flex items-center">SALSE <span class="cerchio-piccolo"></span> CONSERVE <span class="cerchio-piccolo"></span> MOSTARDE <span class="cerchio-piccolo"></span> MIELI <span class="cerchio-piccolo"></span> TAGLIERE <span class="cerchio-piccolo"></span> REGALI</span>
+  <!-- STRISCIA NERA SOTTO L'HERO -->
+  <section class="reveal-section band-nero py-4 overflow-hidden select-none">
+    <div class="marquee-container micro-label tracking-[0.2em] flex items-center gap-[32px]" style="white-space: nowrap;">
+      <span class="flex items-center gap-[32px]">
+        <span>SALSE</span> <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>CONSERVE</span> <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>MOSTARDE</span> <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>MIELI</span> <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>TAGLIERE</span> <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>REGALI</span>
+      </span>
+      <span class="flex items-center gap-[32px]">
+        <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>SALSE</span> <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>CONSERVE</span> <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>MOSTARDE</span> <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>MIELI</span> <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>TAGLIERE</span> <span class="w-[4px] h-[4px] rounded-full bg-[var(--legno)] inline-block"></span>
+        <span>REGALI</span>
+      </span>
     </div>
   </section>
 
   <!-- 2) GRIGLIA PRODOTTI ASIMMETRICA A 12 COLONNE -->
   <section id="catalogo" class="reveal-section band-crema full-section">
-    <div class="flex items-center gap-3 mb-6 reveal-micro">
-      <span class="cerchio-bottega"></span>
-      <span class="micro-label">02 / LA DISPENSA ATTUALE</span>
-    </div>
-
-    <div class="flex justify-between items-end mb-16 pb-6 filetto-b reveal-section">
-      <h2 class="font-anton text-l reveal-title">VASETTI E MANUFATTI DAL LAVEGGIO</h2>
-      <div class="micro-label opacity-75 reveal-micro">9 lotti in pronta consegna</div>
+    <div class="grid grid-cols-12 gap-6 mb-[64px]">
+      <div class="col-span-12 lg:col-span-8">
+        <div class="micro-label mb-2 text-[var(--mezzitono)] flex items-center gap-2">
+          <span class="cerchio-bottega"></span>
+          <span>02 / LA DISPENSA ATTUALE</span>
+        </div>
+        <h2 class="font-anton text-l reveal-title">VASETTI E MANUFATTI DAL LAVEGGIO</h2>
+      </div>
+      <div class="col-span-12 lg:col-span-4 flex items-end justify-start lg:justify-end">
+        <div class="micro-label opacity-75">9 lotti in pronta consegna</div>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
@@ -563,116 +641,131 @@
       312
     </div>
 
-    <div class="relative z-10 max-w-5xl">
-      <div class="eyebrow mb-3 reveal-micro">04 / METODO DI BOTTEGA</div>
-      <h2 class="font-anton text-l mb-16 reveal-title">COME LAVORIAMO LA MATERIA PRIMA</h2>
+    <div class="grid grid-cols-12 gap-6 relative z-10">
+      <div class="col-span-12 lg:col-span-8 mb-[64px]">
+        <div class="eyebrow mb-3 reveal-micro" style="color: var(--legno);">04 / METODO DI BOTTEGA</div>
+        <h2 class="font-anton text-l reveal-title">COME LAVORIAMO LA MATERIA PRIMA</h2>
+      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="p-6 filetto-t-scuro filetto-b-scuro filetto-r-scuro border-l border-white/12 circle-hover-glow">
-          <div class="font-anton text-s mb-2" style="color: var(--accento);">01 / RACCOLTA</div>
-          <h3 class="font-anton text-m mb-3">A mano sui pendii</h3>
-          <p class="corpo opacity-80 text-xs">Raccogliamo frutti ed erbe nei terrazzamenti soleggiati del Sopraceneri al momento esatto della maturazione.</p>
-        </div>
+      <!-- Riga 1 -->
+      <div class="col-span-12 grid grid-cols-12 gap-6 pt-6 border-t border-white/15 items-start">
+        <div class="col-span-12 lg:col-span-3 font-anton text-s" style="color: var(--accento);">01 / RACCOLTA</div>
+        <div class="col-span-12 lg:col-span-5 font-anton text-m">A mano sui pendii</div>
+        <div class="col-span-12 lg:col-span-4 corpo opacity-80 text-xs">Raccogliamo frutti ed erbe nei terrazzamenti soleggiati del Sopraceneri al momento esatto della maturazione.</div>
+      </div>
 
-        <div class="p-6 filetto-t-scuro filetto-b-scuro filetto-r-scuro border-l border-white/12 circle-hover-glow">
-          <div class="font-anton text-s mb-2" style="color: var(--accento);">02 / COTTURA</div>
-          <h3 class="font-anton text-m mb-3">Paioli in rame</h3>
-          <p class="corpo opacity-80 text-xs">Cuociamo lentamente a fuoco vivo senza addensanti chimici, preservando consistenze e aromi naturali.</p>
-        </div>
+      <!-- Riga 2 -->
+      <div class="col-span-12 grid grid-cols-12 gap-6 pt-6 border-t border-white/15 items-start">
+        <div class="col-span-12 lg:col-span-3 font-anton text-s" style="color: var(--accento);">02 / COTTURA</div>
+        <div class="col-span-12 lg:col-span-5 font-anton text-m">Paioli in rame</div>
+        <div class="col-span-12 lg:col-span-4 corpo opacity-80 text-xs">Cuociamo lentamente a fuoco vivo senza addensanti chimici, preservando consistenze e aromi naturali.</div>
+      </div>
 
-        <div class="p-6 filetto-t-scuro filetto-b-scuro filetto-r-scuro border-l border-white/12 circle-hover-glow">
-          <div class="font-anton text-s mb-2" style="color: var(--accento);">03 / INVASATURA</div>
-          <h3 class="font-anton text-m mb-3">A caldo in vasetto</h3>
-          <p class="corpo opacity-80 text-xs">Invasiamo sterilizzando a caldo per garantire la conservazione naturale senza conservanti artificiali.</p>
-        </div>
+      <!-- Riga 3 -->
+      <div class="col-span-12 grid grid-cols-12 gap-6 pt-6 border-t border-white/15 items-start">
+        <div class="col-span-12 lg:col-span-3 font-anton text-s" style="color: var(--accento);">03 / INVASATURA</div>
+        <div class="col-span-12 lg:col-span-5 font-anton text-m">A caldo in vasetto</div>
+        <div class="col-span-12 lg:col-span-4 corpo opacity-80 text-xs">Invasiamo sterilizzando a caldo per garantire la conservazione naturale senza conservanti artificiali.</div>
+      </div>
 
-        <div class="p-6 filetto-t-scuro filetto-b-scuro filetto-r-scuro border-l border-white/12 circle-hover-glow">
-          <div class="font-anton text-s mb-2" style="color: var(--accento);">04 / LOTTO</div>
-          <h3 class="font-anton text-m mb-3">Numerati a mano</h3>
-          <p class="corpo opacity-80 text-xs">Etichettiamo ogni singolo vasetto indicando il numero del lotto e la valle di provenienza esatta.</p>
-        </div>
+      <!-- Riga 4 -->
+      <div class="col-span-12 grid grid-cols-12 gap-6 pt-6 border-t border-white/15 items-start">
+        <div class="col-span-12 lg:col-span-3 font-anton text-s" style="color: var(--accento);">04 / LOTTO</div>
+        <div class="col-span-12 lg:col-span-5 font-anton text-m">Numerati a mano</div>
+        <div class="col-span-12 lg:col-span-4 corpo opacity-80 text-xs">Etichettiamo ogni singolo vasetto indicando il numero del lotto e la valle di provenienza esatta.</div>
       </div>
     </div>
   </section>
 
   <!-- 5) 3 CITAZIONI DI CLIENTI TICINESI -->
   <section class="reveal-section band-crema full-section">
-    <div class="flex items-center gap-3 mb-6 reveal-micro">
-      <span class="cerchio-bottega"></span>
-      <span class="micro-label">05 / PAROLA A CHI ACQUISTA</span>
+    <div class="grid grid-cols-12 gap-6 mb-[64px]">
+      <div class="col-span-12 lg:col-span-8">
+        <div class="micro-label mb-2 text-[var(--mezzitono)] flex items-center gap-2">
+          <span class="cerchio-bottega"></span>
+          <span>05 / PAROLA A CHI ACQUISTA</span>
+        </div>
+        <h2 class="font-anton text-l reveal-title">VOCI DAL TERRITORIO</h2>
+      </div>
     </div>
 
-    <h2 class="font-anton text-l mb-16 reveal-title">VOCI DAL TERRITORIO</h2>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-      <div class="p-8 filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10 relative">
-        <div style="font-family: 'Anton', sans-serif; font-size: 80px; color: var(--accento); line-height: 0.5; margin-bottom: 16px;">“</div>
-        <p class="corpo mb-6 italic">La salsa ai peperoncini di Monte Carasso ha il profumo autentico del nostro sud. La uso sui formaggi d'alpeggio ogni domenica.</p>
-        <div class="micro-label font-semibold">— Tiziano B., Lugano</div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="p-8 filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10 flex flex-col justify-between">
+        <div>
+          <div style="font-family: 'Anton', sans-serif; font-size: 64px; color: var(--accento); line-height: 1; margin-bottom: 24px;">“</div>
+          <p style="font-size: 22px; line-height: 1.4;" class="italic mb-6">La salsa ai peperoncini di Monte Carasso ha il profumo autentico del nostro sud. La uso sui formaggi d'alpeggio ogni domenica.</p>
+        </div>
+        <div class="micro-label font-semibold" style="margin-top: 24px; font-size: 11px;">— Tiziano B., Lugano</div>
       </div>
 
-      <div class="p-8 filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10 relative">
-        <div style="font-family: 'Anton', sans-serif; font-size: 80px; color: var(--accento); line-height: 0.5; margin-bottom: 16px;">“</div>
-        <p class="corpo mb-6 italic">Il tagliere in legno d'olivo arrivato da Coldrerio è un pezzo scultoreo meraviglioso. Si vede che ogni vena è stata lavorata con cura.</p>
-        <div class="micro-label font-semibold">— Elena M., Bellinzona</div>
+      <div class="p-8 filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10 flex flex-col justify-between">
+        <div>
+          <div style="font-family: 'Anton', sans-serif; font-size: 64px; color: var(--accento); line-height: 1; margin-bottom: 24px;">“</div>
+          <p style="font-size: 22px; line-height: 1.4;" class="italic mb-6">Il tagliere in legno d'olivo arrivato da Coldrerio è un pezzo scultoreo meraviglioso. Si vede che ogni vena è stata lavorata con cura.</p>
+        </div>
+        <div class="micro-label font-semibold" style="margin-top: 24px; font-size: 11px;">— Elena M., Bellinzona</div>
       </div>
 
-      <div class="p-8 filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10 relative">
-        <div style="font-family: 'Anton', sans-serif; font-size: 80px; color: var(--accento); line-height: 0.5; margin-bottom: 16px;">“</div>
-        <p class="corpo mb-6 italic">La confettura di castagne della Val di Blenio sul pane nero di Rima è una colazione che riconcilia con il mondo. Consegna lampo con la Posta.</p>
-        <div class="micro-label font-semibold">— Mattia V., Locarno</div>
+      <div class="p-8 filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10 flex flex-col justify-between">
+        <div>
+          <div style="font-family: 'Anton', sans-serif; font-size: 64px; color: var(--accento); line-height: 1; margin-bottom: 24px;">“</div>
+          <p style="font-size: 22px; line-height: 1.4;" class="italic mb-6">La confettura di castagne della Val di Blenio sul pane nero di Rima è una colazione che riconcilia con il mondo. Consegna lampo.</p>
+        </div>
+        <div class="micro-label font-semibold" style="margin-top: 24px; font-size: 11px;">— Mattia V., Locarno</div>
       </div>
     </div>
   </section>
 
   <!-- 6) SPEDIZIONI E PAGAMENTI -->
   <section class="reveal-section band-nero full-section">
-    <div id="spedizioni" class="max-w-4xl">
-      <div class="eyebrow mb-3 reveal-micro">06 / LOGISTICA & FISCALITÀ</div>
-      <h2 class="font-anton text-l mb-12 reveal-title">SPEDIZIONI IN SVIZZERA & PAGAMENTI</h2>
+    <div id="spedizioni" class="grid grid-cols-12 gap-6 mb-[64px]">
+      <div class="col-span-12 lg:col-span-8">
+        <div class="eyebrow mb-3 reveal-micro" style="color: var(--legno);">06 / LOGISTICA & FISCALITÀ</div>
+        <h2 class="font-anton text-l reveal-title">SPEDIZIONI IN SVIZZERA & PAGAMENTI</h2>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-      <div class="p-8 filetto-t-scuro filetto-b-scuro filetto-r-scuro border-l border-white/12 circle-hover-glow">
-        <div class="micro-label mb-2" style="color: var(--legno);">Posta Svizzera A-Post</div>
+    <div class="grid grid-cols-12 gap-8">
+      <div class="col-span-12 lg:col-span-6 p-8 border border-white/15">
+        <div class="font-anton text-s mb-2" style="color: var(--legno);">POSTA SVIZZERA A-POST</div>
         <h3 class="font-anton text-m mb-4">CONSEGNA IN 2–3 GIORNI</h3>
-        <p class="corpo opacity-85 mb-6">
+        <p class="corpo opacity-85 mb-8 text-xs">
           Affidiamo i pacchi alla Posta A-Post per recapiti puntuali su tutto il territorio svizzero e nel Liechtenstein.
         </p>
-        <div class="space-y-3 micro-label opacity-90 pt-4 filetto-t-scuro">
-          <div class="flex justify-between">
-            <span>Tariffa standard</span>
-            <span class="font-anton text-s">CHF 7.00</span>
+        <div class="space-y-4 pt-6 border-t border-white/15">
+          <div class="grid grid-cols-12 items-center">
+            <div class="col-span-7 micro-label">Tariffa standard</div>
+            <div class="col-span-5 text-right font-anton" style="font-size: 32px;">CHF 7.00</div>
           </div>
-          <div class="flex justify-between">
-            <span>Spedizione gratuita</span>
-            <span class="font-anton text-s">Da CHF 80.00</span>
+          <div class="grid grid-cols-12 items-center pt-4 border-t border-white/10">
+            <div class="col-span-7 micro-label">Spedizione gratuita</div>
+            <div class="col-span-5 text-right font-anton" style="font-size: 32px;">Da CHF 80</div>
           </div>
-          <div class="flex justify-between">
-            <span>Ritiro a mano in bottega</span>
-            <span class="font-anton text-s">Gratuito</span>
+          <div class="grid grid-cols-12 items-center pt-4 border-t border-white/10">
+            <div class="col-span-7 micro-label">Ritiro a mano in bottega</div>
+            <div class="col-span-5 text-right font-anton text-s">Gratuito</div>
           </div>
         </div>
       </div>
 
-      <div class="p-8 filetto-t-scuro filetto-b-scuro border-l border-white/12 circle-hover-glow">
-        <div class="micro-label mb-2" style="color: var(--legno);">Transazioni protette</div>
+      <div class="col-span-12 lg:col-span-6 p-8 border border-white/15">
+        <div class="font-anton text-s mb-2" style="color: var(--legno);">TRANSAZIONI PROTETTE</div>
         <h3 class="font-anton text-m mb-4">TWINT, CARTA & FATTURA</h3>
-        <p class="corpo opacity-85 mb-6">
+        <p class="corpo opacity-85 mb-8 text-xs">
           Scegli il metodo che preferisci. Tutti i prezzi esposti includono l'IVA svizzera di legge.
         </p>
-        <div class="space-y-3 micro-label opacity-90 pt-4 filetto-t-scuro">
-          <div class="flex justify-between">
+        <div class="space-y-4 pt-6 border-t border-white/15 micro-label">
+          <div class="flex justify-between py-2 border-b border-white/10">
             <span>TWINT & PostFinance</span>
-            <span>Istantaneo</span>
+            <span class="text-white">Istantaneo</span>
           </div>
-          <div class="flex justify-between">
+          <div class="flex justify-between py-2 border-b border-white/10">
             <span>Carte di credito (Visa / MC)</span>
-            <span>Crittografato</span>
+            <span class="text-white">Crittografato</span>
           </div>
-          <div class="flex justify-between">
+          <div class="flex justify-between py-2">
             <span>Fattura QR (30 giorni)</span>
-            <span>Clienti registrati CH</span>
+            <span class="text-white">Clienti registrati CH</span>
           </div>
         </div>
       </div>
@@ -680,103 +773,112 @@
   </section>
 
   <!-- 7) FAQ A FISARMONICA DI 4 DOMANDE -->
-  <section id="faq" class="reveal-section band-crema full-section">
-    <div class="flex items-center gap-3 mb-6 reveal-micro">
-      <span class="cerchio-bottega"></span>
-      <span class="micro-label">07 / CHIARIMENTI UTILI</span>
+  <section id="faq" class="reveal-section band-nero full-section">
+    <div class="grid grid-cols-12 gap-6 mb-[64px]">
+      <div class="col-span-12 lg:col-span-8">
+        <div class="eyebrow mb-3 reveal-micro" style="color: var(--legno);">07 / CHIARIMENTI UTILI</div>
+        <h2 class="font-anton text-l reveal-title">DOMANDE FREQUENTI</h2>
+      </div>
     </div>
 
-    <h2 class="font-anton text-l mb-16 reveal-title">DOMANDE FREQUENTI</h2>
-
-    <div class="max-w-3xl space-y-4">
-      
+    <div class="w-full">
       <!-- FAQ 1 -->
-      <div class="filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10">
-        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center font-anton text-s uppercase tracking-wide cursor-pointer">
-          <span>1. Quali sono i tempi di spedizione in Svizzera?</span>
-          <span class="text-xl font-normal">+</span>
+      <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.12);" class="py-6">
+        <button onclick="toggleFaq(this)" class="w-full text-left flex justify-between items-center cursor-pointer bg-transparent border-0 p-0 group">
+          <span class="font-anton uppercase tracking-wide truncate pr-4" style="font-size: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">1. Quali sono i tempi di spedizione in Svizzera?</span>
+          <span class="faq-icon text-2xl font-normal shrink-0" style="transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1); display: inline-block;">+</span>
         </button>
-        <div class="faq-content px-6 pb-6 hidden corpo opacity-85">
+        <div class="faq-content corpo text-xs pt-4 max-w-[50ch]" style="max-height: 0; overflow: hidden; opacity: 0; transition: max-height 400ms cubic-bezier(0.4, 0, 0.2, 1), opacity 400ms cubic-bezier(0.4, 0, 0.2, 1); color: rgba(244, 236, 221, 0.85);">
           Spediamo ogni martedì e giovedì tramite Posta Svizzera A-Post. I pacchi arrivano a destinazione in 2–3 giorni lavorativi. Per urgenze particolari, contattateci direttamente in bottega.
         </div>
       </div>
 
       <!-- FAQ 2 -->
-      <div class="filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10">
-        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center font-anton text-s uppercase tracking-wide cursor-pointer">
-          <span>2. Come funzionano i regali aziendali e le cassette?</span>
-          <span class="text-xl font-normal">+</span>
+      <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.12);" class="py-6">
+        <button onclick="toggleFaq(this)" class="w-full text-left flex justify-between items-center cursor-pointer bg-transparent border-0 p-0 group">
+          <span class="font-anton uppercase tracking-wide truncate pr-4" style="font-size: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">2. Come funzionano i regali aziendali e le cassette?</span>
+          <span class="faq-icon text-2xl font-normal shrink-0" style="transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1); display: inline-block;">+</span>
         </button>
-        <div class="faq-content px-6 pb-6 hidden corpo opacity-85">
+        <div class="faq-content corpo text-xs pt-4 max-w-[50ch]" style="max-height: 0; overflow: hidden; opacity: 0; transition: max-height 400ms cubic-bezier(0.4, 0, 0.2, 1), opacity 400ms cubic-bezier(0.4, 0, 0.2, 1); color: rgba(244, 236, 221, 0.85);">
           Compiliamo cassette in cartone grezzo con prodotti a vostra scelta o con i nostri set stagionali pronti. Possiamo includere biglietti scritti a mano con il vostro logo o messaggio per collaboratori e clienti.
         </div>
       </div>
 
       <!-- FAQ 3 -->
-      <div class="filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10">
-        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center font-anton text-s uppercase tracking-wide cursor-pointer">
-          <span>3. Come conservare i prodotti dopo l'apertura?</span>
-          <span class="text-xl font-normal">+</span>
+      <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.12);" class="py-6">
+        <button onclick="toggleFaq(this)" class="w-full text-left flex justify-between items-center cursor-pointer bg-transparent border-0 p-0 group">
+          <span class="font-anton uppercase tracking-wide truncate pr-4" style="font-size: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">3. Come conservare i prodotti dopo l'apertura?</span>
+          <span class="faq-icon text-2xl font-normal shrink-0" style="transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1); display: inline-block;">+</span>
         </button>
-        <div class="faq-content px-6 pb-6 hidden corpo opacity-85">
+        <div class="faq-content corpo text-xs pt-4 max-w-[50ch]" style="max-height: 0; overflow: hidden; opacity: 0; transition: max-height 400ms cubic-bezier(0.4, 0, 0.2, 1), opacity 400ms cubic-bezier(0.4, 0, 0.2, 1); color: rgba(244, 236, 221, 0.85);">
           Tutti i vasetti aperti vanno conservati in frigorifero a una temperatura compresa tra 4°C e 6°C. Consigliamo di consumare salse e conforture entro trenta giorni dall'apertura, usando sempre un cucchiaio pulito.
         </div>
       </div>
 
       <!-- FAQ 4 -->
-      <div class="filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10">
-        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center font-anton text-s uppercase tracking-wide cursor-pointer">
-          <span>4. È possibile il ritiro gratuito a Bellinzona?</span>
-          <span class="text-xl font-normal">+</span>
+      <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.12);" class="py-6">
+        <button onclick="toggleFaq(this)" class="w-full text-left flex justify-between items-center cursor-pointer bg-transparent border-0 p-0 group">
+          <span class="font-anton uppercase tracking-wide truncate pr-4" style="font-size: 28px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">4. È possibile il ritiro gratuito a Bellinzona?</span>
+          <span class="faq-icon text-2xl font-normal shrink-0" style="transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1); display: inline-block;">+</span>
         </button>
-        <div class="faq-content px-6 pb-6 hidden corpo opacity-85">
+        <div class="faq-content corpo text-xs pt-4 max-w-[50ch]" style="max-height: 0; overflow: hidden; opacity: 0; transition: max-height 400ms cubic-bezier(0.4, 0, 0.2, 1), opacity 400ms cubic-bezier(0.4, 0, 0.2, 1); color: rgba(244, 236, 221, 0.85);">
           Certamente. Potete selezionare il ritiro gratuito in bottega al momento dell'ordine online. Vi avviseremo via SMS o email non appena la cassetta sarà pronta per il ritiro in Via Cantonale 42.
         </div>
       </div>
-
     </div>
   </section>
 
   <!-- 8) FOOTER NERO -->
-  <footer class="reveal-section band-nero full-section filetto-t-scuro">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <div class="lg:col-span-5">
-        <div class="font-anton text-3xl tracking-wide uppercase mb-3">BOTTEGA <span style="color: var(--accento);">TICINESE</span></div>
-        <p class="corpo opacity-75 mb-4">Laboratorio artigianale di valli e colline. Salse, conserve e oggetti in legno massello.</p>
-        <p class="micro-label opacity-60">Via Cantonale 42, 6500 Bellinzona, Svizzera</p>
+  <footer class="reveal-section band-nero full-section overflow-hidden relative pb-0">
+    <div class="grid grid-cols-12 gap-6 mb-16" style="color: rgba(244, 236, 221, 0.7);">
+      <!-- Marchio e indirizzo col 1-4 -->
+      <div class="col-span-12 lg:col-span-4">
+        <div class="font-anton text-2xl tracking-wide uppercase mb-3 text-white">BOTTEGA <span style="color: var(--accento);">TICINESE</span></div>
+        <p class="text-xs mb-4" style="max-width: 32ch;">Laboratorio artigianale di valli e colline. Salse, conserve e oggetti in legno massello.</p>
+        <p class="text-[11px]" style="color: var(--legno);">Via Cantonale 42, 6500 Bellinzona, Svizzera</p>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 micro-label">
+      <!-- Tre colonne link (Catalogo, Bottega, Legale) col 6-12 -->
+      <div class="col-span-12 lg:col-span-7 lg:col-start-6 grid grid-cols-3 gap-6 text-[11px] uppercase tracking-wider">
         <div>
-          <div class="font-semibold text-white mb-3" style="color: var(--legno);">Catalogo</div>
-          <ul class="space-y-2 opacity-80">
-            <li><a href="#catalogo" class="hover-line">Salse e Sughi</a></li>
-            <li><a href="#catalogo" class="hover-line">Conserve & Mieli</a></li>
-            <li><a href="#catalogo" class="hover-line">Taglieri in Olivo</a></li>
-            <li><a href="#catalogo" class="hover-line">Set Regalo</a></li>
+          <div class="font-semibold mb-4" style="color: var(--legno); font-size: 11px; letter-spacing: 0.1em;">Catalogo</div>
+          <ul class="space-y-2">
+            <li><a href="#catalogo" class="hover:text-[var(--accento)] transition-colors">Salse e Sughi</a></li>
+            <li><a href="#catalogo" class="hover:text-[var(--accento)] transition-colors">Conserve & Mieli</a></li>
+            <li><a href="#catalogo" class="hover:text-[var(--accento)] transition-colors">Taglieri in Olivo</a></li>
+            <li><a href="#catalogo" class="hover:text-[var(--accento)] transition-colors">Set Regalo</a></li>
           </ul>
         </div>
         <div>
-          <div class="font-semibold text-white mb-3" style="color: var(--legno);">Bottega</div>
-          <ul class="space-y-2 opacity-80">
-            <li><a href="#artigiano" class="hover-line">Chi siamo</a></li>
-            <li><a href="#spedizioni" class="hover-line">Spedizioni</a></li>
-            <li><a href="#faq" class="hover-line">FAQ & Aiuto</a></li>
+          <div class="font-semibold mb-4" style="color: var(--legno); font-size: 11px; letter-spacing: 0.1em;">Bottega</div>
+          <ul class="space-y-2">
+            <li><a href="#artigiano" class="hover:text-[var(--accento)] transition-colors">Chi siamo</a></li>
+            <li><a href="#spedizioni" class="hover:text-[var(--accento)] transition-colors">Spedizioni</a></li>
+            <li><a href="#faq" class="hover:text-[var(--accento)] transition-colors">FAQ & Aiuto</a></li>
           </ul>
         </div>
         <div>
-          <div class="font-semibold text-white mb-3" style="color: var(--legno);">Legale</div>
-          <ul class="space-y-2 opacity-80">
-            <li><a href="#" class="hover-line">Note Legali</a></li>
-            <li><a href="#" class="hover-line">Privacy Policy</a></li>
-            <li><a href="#" class="hover-line">CH-VAT Reg.</a></li>
+          <div class="font-semibold mb-4" style="color: var(--legno); font-size: 11px; letter-spacing: 0.1em;">Legale</div>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:text-[var(--accento)] transition-colors">Note Legali</a></li>
+            <li><a href="#" class="hover:text-[var(--accento)] transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-[var(--accento)] transition-colors">CH-VAT Reg.</a></li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="mt-16 pt-8 filetto-t-scuro flex flex-col sm:flex-row justify-between items-center micro-label opacity-60">
+
+    <!-- Filetto sopra il copyright -->
+    <div class="pt-8 border-t border-white/12 flex flex-col sm:flex-row justify-between items-center text-[11px] uppercase tracking-wider" style="color: rgba(244, 236, 221, 0.7);">
       <span>© 2026 Bottega Ticinese Sagl. Tutti i diritti riservati.</span>
       <span>Fatto a mano in Ticino</span>
+    </div>
+
+    <!-- In fondo la parola "BOTTEGA TICINESE" a 140px, crema, tagliata dal bordo inferiore -->
+    <div class="text-center select-none pointer-events-none mt-12 -mb-16 overflow-hidden">
+      <div class="font-anton uppercase" style="font-size: clamp(60px, 13vw, 140px); line-height: 0.75; color: var(--crema); opacity: 0.9; transform: translateY(0.25em);">
+        BOTTEGA TICINESE
+      </div>
     </div>
   </footer>
 
@@ -1092,13 +1194,17 @@
 
     function toggleFaq(btn) {
       const content = btn.nextElementSibling;
-      const plusSpan = btn.querySelector('span:last-child');
-      if (content.style.display === 'block') {
-        content.style.display = 'none';
-        plusSpan.innerText = '+';
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+      if (isOpen) {
+        content.style.maxHeight = '0px';
+        content.style.opacity = '0';
+        if (icon) icon.style.transform = 'rotate(0deg)';
       } else {
-        content.style.display = 'block';
-        plusSpan.innerText = '—';
+        content.style.maxHeight = content.scrollHeight + 'px';
+        content.style.opacity = '1';
+        if (icon) icon.style.transform = 'rotate(45deg)';
       }
     }
   </script>

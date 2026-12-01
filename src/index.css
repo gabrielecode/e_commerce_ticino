@@ -2,21 +2,66 @@
 
 @layer base {
   :root {
-    --bg-cream: #F4ECDD;
-    --wood: #D9BF9B;
-    --ochre: #C8922E;
-    --brick: #A8442A;
-    --ink: #2A211B;
+    --nero: #161616;
+    --crema: #F0F0F0;
+    --legno: #CFCECE;
+    --carbone: #313336;
+    --accento: #FF6600;
+    --bianco-caldo: #FFFFFF;
+    --inchiostro: #1A1A1A;
+    --ocra: #A38E82;
+    --mezzitono: #745C49;
+  }
+
+  button {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
   }
 
   body {
     background-color: var(--bg-cream);
     color: var(--ink);
     font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
     margin: 0;
     padding: 0;
     -webkit-font-smoothing: antialiased;
   }
+}
+
+.corpo, p {
+  font-size: 14px;
+  max-width: 40ch;
+}
+
+.font-display, .font-anton {
+  font-family: 'Anton', 'Barlow Condensed', sans-serif;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 0.95 !important;
+  padding-bottom: 0.08em !important;
+  text-transform: uppercase;
 }
 
 .font-display {
