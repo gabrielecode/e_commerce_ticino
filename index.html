@@ -1,21 +1,1106 @@
 <!doctype html>
 <html lang="it">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bottega Ticinese — Salse, Conserve & Artigianato</title>
-    <meta name="description" content="Salse artigianali, conserve tradizionali e oggetti fatti a mano in Ticino. Per clienti attenti al locale e regali originali." />
-    <meta property="og:title" content="Bottega Ticinese — Salse, Conserve & Artigianato" />
-    <meta property="og:description" content="Salse artigianali, conserve tradizionali e oggetti fatti a mano in Ticino." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bottega Ticinese — Salse, Conserve & Artigianato</title>
+  <meta name="description" content="E-commerce artigianale ticinese. Salse, conserve e oggetti in legno fatti a mano in piccoli lotti." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --nero: #1C1511;
+      --crema: #F3EADB;
+      --legno: #D9C3A0;
+      --carbone: #3A2C22;
+      --accento: #D2542A;
+      --bianco-caldo: #FFF8EE;
+      --inchiostro: #1A1410;
+      --ocra: #C8922E;
+      --mezzitono: #7A3B22;
+      --transition-timing: 450ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--crema);
+      color: var(--inchiostro);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-anton {
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .text-xl {
+      font-size: clamp(100px, 14vw, 150px);
+      line-height: 0.82;
+    }
+    .text-l {
+      font-size: clamp(55px, 7.5vw, 75px);
+      line-height: 0.92;
+    }
+    .text-m {
+      font-size: clamp(34px, 4.5vw, 42px);
+      line-height: 1.05;
+    }
+    .text-s {
+      font-size: clamp(20px, 2.5vw, 24px);
+      line-height: 1.2;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accento);
+    }
+
+    .micro-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .corpo {
+      font-size: 13px;
+      line-height: 1.5;
+      max-width: 40ch;
+    }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--transition-timing), transform var(--transition-timing);
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-title {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 550ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal-section.visible .reveal-title {
+      clip-path: inset(0% 0 0 0);
+    }
+
+    .reveal-micro {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 400ms cubic-bezier(0.4, 0, 0.2, 1) 80ms, transform 400ms cubic-bezier(0.4, 0, 0.2, 1) 80ms;
+    }
+    .reveal-section.visible .reveal-micro {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatObj {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.4deg); }
+    }
+    .floating-obj-1 { animation: floatObj 7s ease-in-out infinite; }
+    .floating-obj-2 { animation: floatObj 9s ease-in-out infinite reverse; }
+
+    @keyframes badgeLoop {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(-4.5deg); }
+    }
+    .badge-ticino {
+      animation: badgeLoop 8s ease-in-out infinite;
+      background-color: var(--ocra);
+      color: var(--crema);
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border: 1px solid rgba(28,21,17,0.2);
+    }
+
+    .hover-line {
+      position: relative;
+      text-decoration: none;
+    }
+    .hover-line::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--accento);
+      transition: width 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hover-line:hover::after {
+      width: 100%;
+    }
+
+    .cta-accento {
+      background-color: var(--accento);
+      color: var(--bianco-caldo);
+      padding: 14px 28px;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      border: none;
+      border-radius: 1px;
+      cursor: pointer;
+      transition: background-color 200ms cubic-bezier(0.4, 0, 0.2, 1), letter-spacing 200ms cubic-bezier(0.4, 0, 0.2, 1), opacity 200ms ease;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .cta-accento:hover {
+      letter-spacing: 0.14em;
+      background-color: #b8431f;
+    }
+
+    .circle-hover-glow {
+      transition: border-color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .circle-hover-glow:hover {
+      border-color: rgba(217, 195, 160, 0.6);
+    }
+
+    .product-card {
+      transition: none !important;
+      transform: none !important;
+    }
+
+    .full-section {
+      width: 100%;
+      padding-left: 24px;
+      padding-right: 24px;
+      padding-top: 120px;
+      padding-bottom: 120px;
+    }
+
+    @media (min-width: 1024px) {
+      .full-section {
+        padding-left: 48px;
+        padding-right: 48px;
+        padding-top: 150px;
+        padding-bottom: 150px;
+      }
+    }
+
+    .band-crema {
+      background-color: var(--crema);
+      color: var(--inchiostro);
+      border-bottom: 1px solid rgba(217, 195, 160, 0.4);
+    }
+
+    .band-nero {
+      background-color: var(--nero);
+      color: var(--bianco-caldo);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .filetto-t { border-top: 1px solid rgba(217, 195, 160, 0.4); }
+    .filetto-b { border-bottom: 1px solid rgba(217, 195, 160, 0.4); }
+    .filetto-t-scuro { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+    .filetto-b-scuro { border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .filetto-r-scuro { border-right: 1px solid rgba(255, 255, 255, 0.12); }
+    .filetto-l { border-left: 1px solid rgba(217, 195, 160, 0.4); }
+
+    .cerchio-bottega {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--accento);
+      display: inline-block;
+    }
+    .cerchio-piccolo {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--legno);
+      display: inline-block;
+      margin: 0 16px;
+    }
+    .linea-corta {
+      width: 32px;
+      height: 2px;
+      background-color: var(--legno);
+      display: inline-block;
+    }
+
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      background-color: transparent;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: start;
+      padding: 32px 24px;
+    }
+    @media (min-width: 1024px) {
+      header {
+        padding: 40px 48px;
+      }
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-container {
+      display: flex;
+      width: 200%;
+      animation: scrollMarquee 25s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section, .reveal-title, .reveal-micro, .floating-obj-1, .floating-obj-2, .badge-ticino, .marquee-container {
+        animation: none !important;
+        transition: opacity 0.2s ease !important;
+        clip-path: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      :root { --transition-timing: 350ms cubic-bezier(0.4, 0, 0.2, 1); }
+      .floating-obj-1, .floating-obj-2 { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER TRASPARENTE, NON STICKY (8 LINK TOTALI) -->
+  <header>
+    <nav class="micro-label flex flex-col gap-1.5 reveal-micro">
+      <a href="#catalogo" class="hover-line">/ Salse</a>
+      <a href="#catalogo" class="hover-line">/ Conserve</a>
+      <a href="#catalogo" class="hover-line">/ Oggetti</a>
+      <a href="#catalogo" class="hover-line">/ Regali</a>
+      <a href="#giornale" class="hover-line">/ Giornale</a>
+    </nav>
+
+    <div class="text-center">
+      <a href="#" class="font-anton text-2xl lg:text-3xl tracking-wide hover-line" style="text-decoration:none; color:var(--inchiostro);">
+        BOTTEGA <span style="color: var(--accento);">TICINESE</span>
+      </a>
+      <div class="micro-label opacity-70 mt-1 reveal-micro">Artigianato di Bellinzona</div>
+    </div>
+
+    <div class="flex items-center justify-end gap-6 micro-label">
+      <div class="hidden xl:flex items-center gap-4 reveal-micro">
+        <a href="#artigiano" class="hover-line">Chi siamo</a>
+        <a href="#spedizioni" class="hover-line">Spedizioni</a>
+        <a href="#faq" class="hover-line">FAQ</a>
+      </div>
+      <button onclick="toggleCarrello()" class="cta-accento" style="padding: 10px 18px;">
+        Carrello (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO CREMA A TUTTA ALTEZZA -->
+  <section class="reveal-section band-crema relative min-h-screen flex flex-col justify-end pt-40 pb-20 px-6 lg:px-12 overflow-hidden">
+    <div class="absolute top-36 left-12 lg:left-24 w-36 lg:w-52 aspect-[4/5] overflow-hidden z-25 pointer-events-none floating-obj-1">
+      <img src="/public/assets/aistudio/Product_render_of_sauce_jar_b2cf1746_d362fbfc.jpg" alt="Salsa ai Peperoncini" class="w-full h-full object-cover">
+    </div>
+
+    <div class="absolute top-32 right-12 lg:right-28 w-40 lg:w-56 aspect-[4/5] overflow-hidden z-25 pointer-events-none floating-obj-2">
+      <img src="/public/assets/aistudio/Jar_of_chestnut_jam_product_adfc850b_25b294e9.jpg" alt="Marmellata di Castagne" class="w-full h-full object-cover">
+    </div>
+
+    <div class="absolute top-36 right-1/3 z-30 hidden md:block">
+      <div class="badge-ticino">Fatto a mano in Ticino</div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end relative z-30 pt-16">
+      <div class="lg:col-span-8">
+        <div class="micro-label mb-3 text-[var(--mezzitono)] flex items-center gap-2 reveal-micro">
+          <span class="cerchio-bottega"></span>
+          <span>01 / RACCOLTI E LAVORATI SULLE COLLINE DEL SOPRACENERI</span>
+        </div>
+        <h1 class="font-anton text-l max-w-[62%] reveal-title">
+          CONSERVE TRADIZIONALI E <span style="color: var(--accento);">OGGETTI IN LEGNO</span> NATI DALLA TERRA.
+        </h1>
+      </div>
+      <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-end reveal-micro">
+        <p class="corpo text-left lg:text-right mb-6 opacity-90">
+          Piccoli lotti stagionali preparati nei paioli di rame. Senza scorciatoie chimiche, rispettando i tempi lenti che le valli ticinesi pretendono.
+        </p>
+        <a href="#catalogo" class="cta-accento">Dispensa</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1) STRISCIA SCORREVOLE LENTA DI ETIQUETTE (NERO) -->
+  <section class="reveal-section band-nero py-6 overflow-hidden select-none">
+    <div class="marquee-container micro-label tracking-[0.2em]" style="white-space: nowrap;">
+      <span class="flex items-center">SALSE <span class="cerchio-piccolo"></span> CONSERVE <span class="cerchio-piccolo"></span> MOSTARDE <span class="cerchio-piccolo"></span> MIELI <span class="cerchio-piccolo"></span> TAGLIERE <span class="cerchio-piccolo"></span> REGALI</span>
+      <span class="flex items-center">SALSE <span class="cerchio-piccolo"></span> CONSERVE <span class="cerchio-piccolo"></span> MOSTARDE <span class="cerchio-piccolo"></span> MIELI <span class="cerchio-piccolo"></span> TAGLIERE <span class="cerchio-piccolo"></span> REGALI</span>
+    </div>
+  </section>
+
+  <!-- 2) GRIGLIA PRODOTTI ASIMMETRICA A 12 COLONNE -->
+  <section id="catalogo" class="reveal-section band-crema full-section">
+    <div class="flex items-center gap-3 mb-6 reveal-micro">
+      <span class="cerchio-bottega"></span>
+      <span class="micro-label">02 / LA DISPENSA ATTUALE</span>
+    </div>
+
+    <div class="flex justify-between items-end mb-16 pb-6 filetto-b reveal-section">
+      <h2 class="font-anton text-l reveal-title">VASETTI E MANUFATTI DAL LAVEGGIO</h2>
+      <div class="micro-label opacity-75 reveal-micro">9 lotti in pronta consegna</div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      
+      <!-- Prodotto 1 (Grande: col-span-7) -->
+      <div onclick="apriScheda(0)" class="product-card md:col-span-7 filetto-t filetto-b filetto-r filetto-l p-8 bg-[#D9BF9B]/10 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="w-full aspect-[4/5] max-h-72 mb-6 flex items-center justify-center overflow-hidden">
+            <img src="/public/assets/aistudio/Product_render_of_sauce_jar_b2cf1746_d362fbfc.jpg" alt="Salsa ai Peperoncini" class="w-full h-full object-cover">
+          </div>
+          <div class="flex justify-between items-center micro-label text-[var(--mezzitono)] mb-2">
+            <span>Bellinzona / 180g</span>
+            <span>Lotto 312</span>
+          </div>
+          <h3 class="font-anton text-m mb-3 group-hover:text-[var(--accento)] transition-colors">Salsa ai Peperoncini di Bellinzona</h3>
+          <p class="corpo opacity-85 mb-6">Peperoncini rossi raccolti a monte, aceto di mele non filtrato, sale marino.</p>
+        </div>
+        <div class="pt-6 filetto-t flex items-center justify-between">
+          <span class="font-anton text-s">CHF 9.75</span>
+          <button onclick="event.stopPropagation(); aggiungiAlCarrello('Salsa ai Peperoncini di Bellinzona', 9.75)" class="cta-accento" style="padding: 8px 16px;">Aggiungi</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 2 (Normale: col-span-5) -->
+      <div onclick="apriScheda(1)" class="product-card md:col-span-5 filetto-t filetto-b filetto-r filetto-l p-8 bg-[#D9BF9B]/10 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="w-full aspect-[4/5] max-h-72 mb-6 flex items-center justify-center overflow-hidden">
+            <img src="/public/assets/aistudio/Jar_of_chestnut_jam_product_adfc850b_25b294e9.jpg" alt="Marmellata di Castagne" class="w-full h-full object-cover">
+          </div>
+          <div class="flex justify-between items-center micro-label text-[var(--mezzitono)] mb-2">
+            <span>Mendrisiotto / 250g</span>
+            <span>Lotto 184</span>
+          </div>
+          <h3 class="font-anton text-m mb-3 group-hover:text-[var(--accento)] transition-colors">Mostarda di Fichi Neri</h3>
+          <p class="corpo opacity-85 mb-6">Fichi tardivi e semi di senape cotti nel paiolo di rame.</p>
+        </div>
+        <div class="pt-6 filetto-t flex items-center justify-between">
+          <span class="font-anton text-s">CHF 14.25</span>
+          <button onclick="event.stopPropagation(); aggiungiAlCarrello('Mostarda di Fichi Neri', 14.25)" class="cta-accento" style="padding: 8px 16px;">Aggiungi</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 3 (Normale: col-span-5) -->
+      <div onclick="apriScheda(2)" class="product-card md:col-span-5 filetto-t filetto-b filetto-r filetto-l p-8 bg-[#D9BF9B]/10 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="w-full aspect-[4/5] max-h-72 mb-6 flex items-center justify-center overflow-hidden">
+            <img src="/public/assets/aistudio/Jar_of_chestnut_jam_product_adfc850b_25b294e9.jpg" alt="Confettura" class="w-full h-full object-cover">
+          </div>
+          <div class="flex justify-between items-center micro-label text-[var(--mezzitono)] mb-2">
+            <span>Valle di Blenio / 300g</span>
+            <span>Lotto 420</span>
+          </div>
+          <h3 class="font-anton text-m mb-3 group-hover:text-[var(--accento)] transition-colors">Confettura di Castagne</h3>
+          <p class="corpo opacity-85 mb-6">Castagne bollite nel latte intero con bacche di vaniglia.</p>
+        </div>
+        <div class="pt-6 filetto-t flex items-center justify-between">
+          <span class="font-anton text-s">CHF 11.45</span>
+          <button onclick="event.stopPropagation(); aggiungiAlCarrello('Confettura di Castagne', 11.45)" class="cta-accento" style="padding: 8px 16px;">Aggiungi</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 4 (Grande: col-span-7) -->
+      <div onclick="apriScheda(3)" class="product-card md:col-span-7 filetto-t filetto-b filetto-r filetto-l p-8 bg-[#D9BF9B]/10 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="w-full aspect-[4/5] max-h-72 mb-6 flex items-center justify-center overflow-hidden">
+            <img src="/src/assets/images/handmade_wooden_board_1796129739478.jpg" alt="Tagliere" class="w-full h-full object-cover">
+          </div>
+          <div class="flex justify-between items-center micro-label text-[var(--mezzitono)] mb-2">
+            <span>Coldrerio / 1.2kg</span>
+            <span>Pezzo unico</span>
+          </div>
+          <h3 class="font-anton text-m mb-3 group-hover:text-[var(--accento)] transition-colors">Tagliere in Legno d'Olivo</h3>
+          <p class="corpo opacity-85 mb-6">Ceppo unico stagionato all'aperto trentasei mesi. Olio di lino finale.</p>
+        </div>
+        <div class="pt-6 filetto-t flex items-center justify-between">
+          <span class="font-anton text-s">CHF 54.50</span>
+          <button onclick="event.stopPropagation(); aggiungiAlCarrello('Tagliere in Legno d Olivo', 54.50)" class="cta-accento" style="padding: 8px 16px;">Aggiungi</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 5 (Normale: col-span-4) -->
+      <div onclick="apriScheda(4)" class="product-card md:col-span-4 filetto-t filetto-b filetto-r filetto-l p-8 bg-[#D9BF9B]/10 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="w-full aspect-[4/5] max-h-60 mb-6 flex items-center justify-center overflow-hidden">
+            <img src="/public/assets/aistudio/Mushroom_cream_jar_product_render_6ee5b9ef_cc533c64.jpg" alt="Crema di Funghi" class="w-full h-full object-cover">
+          </div>
+          <div class="flex justify-between items-center micro-label text-[var(--mezzitono)] mb-2">
+            <span>Locarno / 500g</span>
+            <span>Sopraceneri</span>
+          </div>
+          <h3 class="font-anton text-m mb-3 group-hover:text-[var(--accento)] transition-colors">Crema di Funghi Porcini</h3>
+          <p class="corpo opacity-85 mb-6">Funghi porcini e tartufo raccolti nei boschi del Sopraceneri.</p>
+        </div>
+        <div class="pt-6 filetto-t flex items-center justify-between">
+          <span class="font-anton text-s">CHF 18.85</span>
+          <button onclick="event.stopPropagation(); aggiungiAlCarrello('Crema di Funghi Porcini', 18.85)" class="cta-accento" style="padding: 8px 16px;">Aggiungi</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 6 (Normale: col-span-4) -->
+      <div onclick="apriScheda(5)" class="product-card md:col-span-4 filetto-t filetto-b filetto-r filetto-l p-8 bg-[#D9BF9B]/10 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="w-full aspect-[4/5] max-h-60 mb-6 flex items-center justify-center overflow-hidden">
+            <img src="/public/assets/aistudio/Tomato_sauce_jar_product_render_22550dc0_9a33dbdf.jpg" alt="Salsa di Pomodoro" class="w-full h-full object-cover">
+          </div>
+          <div class="flex justify-between items-center micro-label text-[var(--mezzitono)] mb-2">
+            <span>Lugano / 350g</span>
+            <span>Lotto 210</span>
+          </div>
+          <h3 class="font-anton text-m mb-3 group-hover:text-[var(--accento)] transition-colors">Salsa di Pomodoro Artigianale</h3>
+          <p class="corpo opacity-85 mb-6">Pomodori maturi al sole, burro ticinese, rametti freschi.</p>
+        </div>
+        <div class="pt-6 filetto-t flex items-center justify-between">
+          <span class="font-anton text-s">CHF 12.35</span>
+          <button onclick="event.stopPropagation(); aggiungiAlCarrello('Salsa di Pomodoro Artigianale', 12.35)" class="cta-accento" style="padding: 8px 16px;">Aggiungi</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 7 (Normale: col-span-4) -->
+      <div onclick="apriScheda(6)" class="product-card md:col-span-4 filetto-t filetto-b filetto-r filetto-l p-8 bg-[#D9BF9B]/10 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="w-full aspect-[4/5] max-h-60 mb-6 flex items-center justify-center overflow-hidden">
+            <img src="/public/assets/aistudio/Jar_of_chestnut_jam_product_adfc850b_25b294e9.jpg" alt="Sciroppo" class="w-full h-full object-cover">
+          </div>
+          <div class="flex justify-between items-center micro-label text-[var(--mezzitono)] mb-2">
+            <span>Val Verzasca / 500ml</span>
+            <span>Lotto 280</span>
+          </div>
+          <h3 class="font-anton text-m mb-3 group-hover:text-[var(--accento)] transition-colors">Sciroppo di Sambuco</h3>
+          <p class="corpo opacity-85 mb-6">Ombrelle di sambuco macerate a freddo con limoni biologici.</p>
+        </div>
+        <div class="pt-6 filetto-t flex items-center justify-between">
+          <span class="font-anton text-s">CHF 8.75</span>
+          <button onclick="event.stopPropagation(); aggiungiAlCarrello('Sciroppo di Sambuco', 8.75)" class="cta-accento" style="padding: 8px 16px;">Aggiungi</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 8 (Grande: col-span-6) -->
+      <div onclick="apriScheda(7)" class="product-card md:col-span-6 filetto-t filetto-b filetto-r filetto-l p-8 bg-[#D9BF9B]/10 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="w-full aspect-[4/5] max-h-72 mb-6 flex items-center justify-center overflow-hidden">
+            <img src="/src/assets/images/handmade_wooden_board_1796129739478.jpg" alt="Cucchiaio" class="w-full h-full object-cover">
+          </div>
+          <div class="flex justify-between items-center micro-label text-[var(--mezzitono)] mb-2">
+            <span>Maggia / 90g</span>
+            <span>Serie 50 pz</span>
+          </div>
+          <h3 class="font-anton text-m mb-3 group-hover:text-[var(--accento)] transition-colors">Cucchiaio da Cucina in Noce</h3>
+          <p class="corpo opacity-85 mb-6">Scolpito a mano con sgubbia e coltello nel legno di noce ticinese.</p>
+        </div>
+        <div class="pt-6 filetto-t flex items-center justify-between">
+          <span class="font-anton text-s">CHF 24.65</span>
+          <button onclick="event.stopPropagation(); aggiungiAlCarrello('Cucchiaio in Noce', 24.65)" class="cta-accento" style="padding: 8px 16px;">Aggiungi</button>
+        </div>
+      </div>
+
+      <!-- Prodotto 9 (Grande: col-span-6) -->
+      <div onclick="apriScheda(8)" class="product-card md:col-span-6 filetto-t filetto-b filetto-r filetto-l p-8 bg-[#D9BF9B]/10 cursor-pointer flex flex-col justify-between group">
+        <div>
+          <div class="w-full aspect-[4/5] max-h-72 mb-6 flex items-center justify-center overflow-hidden">
+            <img src="/public/assets/aistudio/Product_render_of_sauce_jar_b2cf1746_d362fbfc.jpg" alt="Set" class="w-full h-full object-cover">
+          </div>
+          <div class="flex justify-between items-center micro-label text-[var(--mezzitono)] mb-2">
+            <span>Bellinzona / 950g</span>
+            <span>Cassetta regalo</span>
+          </div>
+          <h3 class="font-anton text-m mb-3 group-hover:text-[var(--accento)] transition-colors">Set Regalo Valli Ticinesi</h3>
+          <p class="corpo opacity-85 mb-6">Scatola in cartone grezzo con salsa peperoncini, miele e cucchiaio in noce.</p>
+        </div>
+        <div class="pt-6 filetto-t flex items-center justify-between">
+          <span class="font-anton text-s">CHF 49.25</span>
+          <button onclick="event.stopPropagation(); aggiungiAlCarrello('Set Regalo Valli Ticinesi', 49.25)" class="cta-accento" style="padding: 8px 16px;">Aggiungi</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4) SU NERO: "COME LAVORIAMO" IN 4 PASSI -->
+  <section class="reveal-section band-nero full-section relative overflow-hidden">
+    <div style="position: absolute; right: -5%; top: 10%; font-family: 'Anton', sans-serif; font-size: clamp(250px, 35vw, 500px); color: var(--bianco-caldo); opacity: 0.04; line-height: 1; pointer-events-none; z-index: 1;">
+      312
+    </div>
+
+    <div class="relative z-10 max-w-5xl">
+      <div class="eyebrow mb-3 reveal-micro">04 / METODO DI BOTTEGA</div>
+      <h2 class="font-anton text-l mb-16 reveal-title">COME LAVORIAMO LA MATERIA PRIMA</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="p-6 filetto-t-scuro filetto-b-scuro filetto-r-scuro border-l border-white/12 circle-hover-glow">
+          <div class="font-anton text-s mb-2" style="color: var(--accento);">01 / RACCOLTA</div>
+          <h3 class="font-anton text-m mb-3">A mano sui pendii</h3>
+          <p class="corpo opacity-80 text-xs">Raccogliamo frutti ed erbe nei terrazzamenti soleggiati del Sopraceneri al momento esatto della maturazione.</p>
+        </div>
+
+        <div class="p-6 filetto-t-scuro filetto-b-scuro filetto-r-scuro border-l border-white/12 circle-hover-glow">
+          <div class="font-anton text-s mb-2" style="color: var(--accento);">02 / COTTURA</div>
+          <h3 class="font-anton text-m mb-3">Paioli in rame</h3>
+          <p class="corpo opacity-80 text-xs">Cuociamo lentamente a fuoco vivo senza addensanti chimici, preservando consistenze e aromi naturali.</p>
+        </div>
+
+        <div class="p-6 filetto-t-scuro filetto-b-scuro filetto-r-scuro border-l border-white/12 circle-hover-glow">
+          <div class="font-anton text-s mb-2" style="color: var(--accento);">03 / INVASATURA</div>
+          <h3 class="font-anton text-m mb-3">A caldo in vasetto</h3>
+          <p class="corpo opacity-80 text-xs">Invasiamo sterilizzando a caldo per garantire la conservazione naturale senza conservanti artificiali.</p>
+        </div>
+
+        <div class="p-6 filetto-t-scuro filetto-b-scuro filetto-r-scuro border-l border-white/12 circle-hover-glow">
+          <div class="font-anton text-s mb-2" style="color: var(--accento);">04 / LOTTO</div>
+          <h3 class="font-anton text-m mb-3">Numerati a mano</h3>
+          <p class="corpo opacity-80 text-xs">Etichettiamo ogni singolo vasetto indicando il numero del lotto e la valle di provenienza esatta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5) 3 CITAZIONI DI CLIENTI TICINESI -->
+  <section class="reveal-section band-crema full-section">
+    <div class="flex items-center gap-3 mb-6 reveal-micro">
+      <span class="cerchio-bottega"></span>
+      <span class="micro-label">05 / PAROLA A CHI ACQUISTA</span>
+    </div>
+
+    <h2 class="font-anton text-l mb-16 reveal-title">VOCI DAL TERRITORIO</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div class="p-8 filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10 relative">
+        <div style="font-family: 'Anton', sans-serif; font-size: 80px; color: var(--accento); line-height: 0.5; margin-bottom: 16px;">“</div>
+        <p class="corpo mb-6 italic">La salsa ai peperoncini di Monte Carasso ha il profumo autentico del nostro sud. La uso sui formaggi d'alpeggio ogni domenica.</p>
+        <div class="micro-label font-semibold">— Tiziano B., Lugano</div>
+      </div>
+
+      <div class="p-8 filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10 relative">
+        <div style="font-family: 'Anton', sans-serif; font-size: 80px; color: var(--accento); line-height: 0.5; margin-bottom: 16px;">“</div>
+        <p class="corpo mb-6 italic">Il tagliere in legno d'olivo arrivato da Coldrerio è un pezzo scultoreo meraviglioso. Si vede che ogni vena è stata lavorata con cura.</p>
+        <div class="micro-label font-semibold">— Elena M., Bellinzona</div>
+      </div>
+
+      <div class="p-8 filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10 relative">
+        <div style="font-family: 'Anton', sans-serif; font-size: 80px; color: var(--accento); line-height: 0.5; margin-bottom: 16px;">“</div>
+        <p class="corpo mb-6 italic">La confettura di castagne della Val di Blenio sul pane nero di Rima è una colazione che riconcilia con il mondo. Consegna lampo con la Posta.</p>
+        <div class="micro-label font-semibold">— Mattia V., Locarno</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6) SPEDIZIONI E PAGAMENTI -->
+  <section class="reveal-section band-nero full-section">
+    <div id="spedizioni" class="max-w-4xl">
+      <div class="eyebrow mb-3 reveal-micro">06 / LOGISTICA & FISCALITÀ</div>
+      <h2 class="font-anton text-l mb-12 reveal-title">SPEDIZIONI IN SVIZZERA & PAGAMENTI</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div class="p-8 filetto-t-scuro filetto-b-scuro filetto-r-scuro border-l border-white/12 circle-hover-glow">
+        <div class="micro-label mb-2" style="color: var(--legno);">Posta Svizzera A-Post</div>
+        <h3 class="font-anton text-m mb-4">CONSEGNA IN 2–3 GIORNI</h3>
+        <p class="corpo opacity-85 mb-6">
+          Affidiamo i pacchi alla Posta A-Post per recapiti puntuali su tutto il territorio svizzero e nel Liechtenstein.
+        </p>
+        <div class="space-y-3 micro-label opacity-90 pt-4 filetto-t-scuro">
+          <div class="flex justify-between">
+            <span>Tariffa standard</span>
+            <span class="font-anton text-s">CHF 7.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Spedizione gratuita</span>
+            <span class="font-anton text-s">Da CHF 80.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Ritiro a mano in bottega</span>
+            <span class="font-anton text-s">Gratuito</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-8 filetto-t-scuro filetto-b-scuro border-l border-white/12 circle-hover-glow">
+        <div class="micro-label mb-2" style="color: var(--legno);">Transazioni protette</div>
+        <h3 class="font-anton text-m mb-4">TWINT, CARTA & FATTURA</h3>
+        <p class="corpo opacity-85 mb-6">
+          Scegli il metodo che preferisci. Tutti i prezzi esposti includono l'IVA svizzera di legge.
+        </p>
+        <div class="space-y-3 micro-label opacity-90 pt-4 filetto-t-scuro">
+          <div class="flex justify-between">
+            <span>TWINT & PostFinance</span>
+            <span>Istantaneo</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Carte di credito (Visa / MC)</span>
+            <span>Crittografato</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Fattura QR (30 giorni)</span>
+            <span>Clienti registrati CH</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7) FAQ A FISARMONICA DI 4 DOMANDE -->
+  <section id="faq" class="reveal-section band-crema full-section">
+    <div class="flex items-center gap-3 mb-6 reveal-micro">
+      <span class="cerchio-bottega"></span>
+      <span class="micro-label">07 / CHIARIMENTI UTILI</span>
+    </div>
+
+    <h2 class="font-anton text-l mb-16 reveal-title">DOMANDE FREQUENTI</h2>
+
+    <div class="max-w-3xl space-y-4">
+      
+      <!-- FAQ 1 -->
+      <div class="filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10">
+        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center font-anton text-s uppercase tracking-wide cursor-pointer">
+          <span>1. Quali sono i tempi di spedizione in Svizzera?</span>
+          <span class="text-xl font-normal">+</span>
+        </button>
+        <div class="faq-content px-6 pb-6 hidden corpo opacity-85">
+          Spediamo ogni martedì e giovedì tramite Posta Svizzera A-Post. I pacchi arrivano a destinazione in 2–3 giorni lavorativi. Per urgenze particolari, contattateci direttamente in bottega.
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10">
+        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center font-anton text-s uppercase tracking-wide cursor-pointer">
+          <span>2. Come funzionano i regali aziendali e le cassette?</span>
+          <span class="text-xl font-normal">+</span>
+        </button>
+        <div class="faq-content px-6 pb-6 hidden corpo opacity-85">
+          Compiliamo cassette in cartone grezzo con prodotti a vostra scelta o con i nostri set stagionali pronti. Possiamo includere biglietti scritti a mano con il vostro logo o messaggio per collaboratori e clienti.
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10">
+        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center font-anton text-s uppercase tracking-wide cursor-pointer">
+          <span>3. Come conservare i prodotti dopo l'apertura?</span>
+          <span class="text-xl font-normal">+</span>
+        </button>
+        <div class="faq-content px-6 pb-6 hidden corpo opacity-85">
+          Tutti i vasetti aperti vanno conservati in frigorifero a una temperatura compresa tra 4°C e 6°C. Consigliamo di consumare salse e conforture entro trenta giorni dall'apertura, usando sempre un cucchiaio pulito.
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/10">
+        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center font-anton text-s uppercase tracking-wide cursor-pointer">
+          <span>4. È possibile il ritiro gratuito a Bellinzona?</span>
+          <span class="text-xl font-normal">+</span>
+        </button>
+        <div class="faq-content px-6 pb-6 hidden corpo opacity-85">
+          Certamente. Potete selezionare il ritiro gratuito in bottega al momento dell'ordine online. Vi avviseremo via SMS o email non appena la cassetta sarà pronta per il ritiro in Via Cantonale 42.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8) FOOTER NERO -->
+  <footer class="reveal-section band-nero full-section filetto-t-scuro">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5">
+        <div class="font-anton text-3xl tracking-wide uppercase mb-3">BOTTEGA <span style="color: var(--accento);">TICINESE</span></div>
+        <p class="corpo opacity-75 mb-4">Laboratorio artigianale di valli e colline. Salse, conserve e oggetti in legno massello.</p>
+        <p class="micro-label opacity-60">Via Cantonale 42, 6500 Bellinzona, Svizzera</p>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 micro-label">
+        <div>
+          <div class="font-semibold text-white mb-3" style="color: var(--legno);">Catalogo</div>
+          <ul class="space-y-2 opacity-80">
+            <li><a href="#catalogo" class="hover-line">Salse e Sughi</a></li>
+            <li><a href="#catalogo" class="hover-line">Conserve & Mieli</a></li>
+            <li><a href="#catalogo" class="hover-line">Taglieri in Olivo</a></li>
+            <li><a href="#catalogo" class="hover-line">Set Regalo</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-white mb-3" style="color: var(--legno);">Bottega</div>
+          <ul class="space-y-2 opacity-80">
+            <li><a href="#artigiano" class="hover-line">Chi siamo</a></li>
+            <li><a href="#spedizioni" class="hover-line">Spedizioni</a></li>
+            <li><a href="#faq" class="hover-line">FAQ & Aiuto</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold text-white mb-3" style="color: var(--legno);">Legale</div>
+          <ul class="space-y-2 opacity-80">
+            <li><a href="#" class="hover-line">Note Legali</a></li>
+            <li><a href="#" class="hover-line">Privacy Policy</a></li>
+            <li><a href="#" class="hover-line">CH-VAT Reg.</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mt-16 pt-8 filetto-t-scuro flex flex-col sm:flex-row justify-between items-center micro-label opacity-60">
+      <span>© 2026 Bottega Ticinese Sagl. Tutti i diritti riservati.</span>
+      <span>Fatto a mano in Ticino</span>
+    </div>
+  </footer>
+
+  <!-- 3) SCHEDA PRODOTTO (MODAL) -->
+  <div id="modal-scheda" style="display: none; position: fixed; inset: 0; background: rgba(28,21,17,0.7); z-index: 200; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background-color: var(--crema); width: 100%; max-width: 900px; padding: 40px; border: 1px solid rgba(217,195,160,0.6); position: relative; max-height: 90vh; overflow-y: auto;">
+      <button onclick="chiudiScheda()" class="micro-label hover-line" style="position: absolute; top: 24px; right: 24px; background: none; border: 1px solid rgba(217,195,160,0.6); padding: 8px 16px; cursor: pointer;">[X] Chiudi</button>
+      
+      <div id="modal-content" class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start mt-4">
+        <!-- Inserito dinamicamente da JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PANNELLO CARRELLO IN MEMORIA -->
+  <div id="cart-drawer" style="display: none; position: fixed; inset: 0; background: rgba(28,21,17,0.6); z-index: 250; justify-content: flex-end;">
+    <div style="background-color: var(--crema); width: 100%; max-width: 420px; height: 100%; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid rgba(217,195,160,0.4);">
+      <div>
+        <div class="flex justify-between items-center mb-8 pb-4 filetto-b">
+          <h3 class="font-anton text-m">Il tuo carrello</h3>
+          <button onclick="toggleCarrello()" class="micro-label hover-line" style="background:none; border:none; cursor:pointer;">[X] Chiudi</button>
+        </div>
+        <div id="cart-items" class="space-y-4 mb-6">
+          <p class="corpo opacity-70">Il carrello è vuoto.</p>
+        </div>
+      </div>
+      <div class="pt-6 filetto-t">
+        <div class="flex justify-between font-anton text-s mb-6">
+          <span>Totale (IVA incl.)</span>
+          <span id="cart-total">CHF 0.00</span>
+        </div>
+        <button onclick="alert('Ordine simulato con successo! Grazie per aver acquistato da Bottega Ticinese.')" class="cta-accento w-full text-center">
+          Procedi al checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const prodottiData = [
+      {
+        id: 0,
+        name: "Salsa ai Peperoncini di Bellinzona",
+        price: 9.75,
+        weight: "180g",
+        origin: "Bellinzona",
+        batch: "Lotto 312",
+        expiry: "24 mesi",
+        image: "/public/assets/aistudio/Product_render_of_sauce_jar_b2cf1746_d362fbfc.jpg",
+        fallbackImage: "/src/assets/images/artisanal_tomato_sauce_1796129739927.jpg",
+        desc1: "Peperoncini rossi raccolti a monte e macinati a freddo.",
+        desc2: "Aceto di mele non filtrato prodotto nelle colline circostanti.",
+        desc3: "Senza addensanti artificiali, invasoi a caldo nel laboratorio.",
+        ingredients: "Peperoncini rossi (74%), aceto di mele, sale marino, olio di colza."
+      },
+      {
+        id: 1,
+        name: "Mostarda di Fichi Neri",
+        price: 14.25,
+        weight: "250g",
+        origin: "Mendrisiotto",
+        batch: "Lotto 184",
+        expiry: "18 mesi",
+        image: "/public/assets/aistudio/Jar_of_chestnut_jam_product_adfc850b_25b294e9.jpg",
+        fallbackImage: "/src/assets/images/artisanal_berry_jam_1796129739157.jpg",
+        desc1: "Fichi tardivi bolliti nel paiolo di rame con semi di senape gialla.",
+        desc2: "Consistenza densa ottenuta solo per riduzione naturale.",
+        desc3: "Ideale in abbinamento a formaggi caprini stagionati.",
+        ingredients: "Fichi neri (68%), zucchero di barbabietola, senape, limone."
+      },
+      {
+        id: 2,
+        name: "Confettura di Castagne",
+        price: 11.45,
+        weight: "300g",
+        origin: "Valle di Blenio",
+        batch: "Lotto 420",
+        expiry: "24 mesi",
+        image: "/public/assets/aistudio/Jar_of_chestnut_jam_product_adfc850b_25b294e9.jpg",
+        fallbackImage: "/src/assets/images/artisanal_berry_jam_1796129739157.jpg",
+        desc1: "Castagne bollite nel latte intero e passate al setaccio fine.",
+        desc2: "Cotte lentamente con bacche di vaniglia naturale.",
+        desc3: "Sapore vellutato che richiama le tradizioni alpine.",
+        ingredients: "Castagne ticinesi (72%), zucchero grezzo, vaniglia."
+      },
+      {
+        id: 3,
+        name: "Tagliere in Legno d'Olivo",
+        price: 54.50,
+        weight: "1.2kg",
+        origin: "Coldrerio",
+        batch: "Pezzo unico",
+        expiry: "Illimitata",
+        image: "/src/assets/images/handmade_wooden_board_1796129739478.jpg",
+        fallbackImage: "/src/assets/images/handmade_wooden_board_1796129739478.jpg",
+        desc1: "Ricavato da un ceppo unico stagionato all'aperto per trentasei mesi.",
+        desc2: "Finitura manuale con olio di lino puro alimentare.",
+        desc3: "Venature uniche che raccontano la storia dell'albero.",
+        ingredients: "Legno d'olivo massello ticinese."
+      },
+      {
+        id: 4,
+        name: "Crema di Funghi Porcini",
+        price: 18.85,
+        weight: "500g",
+        origin: "Locarno",
+        batch: "Sopraceneri",
+        expiry: "36 mesi",
+        image: "/public/assets/aistudio/Mushroom_cream_jar_product_render_6ee5b9ef_cc533c64.jpg",
+        fallbackImage: "/src/assets/images/artisanal_berry_jam_1796129739157.jpg",
+        desc1: "Funghi porcini e tartufo raccolti nei boschi del Sopraceneri.",
+        desc2: "Cotti lentamente con burro di latteria e brodo vegetale.",
+        desc3: "Aroma intenso e consistenza vellutata unica.",
+        ingredients: "Funghi porcini (65%), burro ticinese, tartufo nero, brodo."
+      },
+      {
+        id: 5,
+        name: "Salsa di Pomodoro Artigianale",
+        price: 12.35,
+        weight: "350g",
+        origin: "Lugano",
+        batch: "Lotto 210",
+        expiry: "12 mesi",
+        image: "/public/assets/aistudio/Tomato_sauce_jar_product_render_22550dc0_9a33dbdf.jpg",
+        fallbackImage: "/src/assets/images/artisanal_tomato_sauce_1796129739927.jpg",
+        desc1: "Pomodori maturi al sole, burro ticinese, rametti freschi.",
+        desc2: "Passati al setaccio e cotti nel paiolo di rame.",
+        desc3: "Il sugo tradizionale per la pasta fresca.",
+        ingredients: "Pomodoro fresco (85%), burro ticinese, basilico, sale marino."
+      },
+      {
+        id: 6,
+        name: "Sciroppo di Sambuco",
+        price: 8.75,
+        weight: "500ml",
+        origin: "Val Verzasca",
+        batch: "Lotto 280",
+        expiry: "12 mesi",
+        image: "/public/assets/aistudio/Jar_of_chestnut_jam_product_adfc850b_25b294e9.jpg",
+        fallbackImage: "/src/assets/images/artisanal_berry_jam_1796129739157.jpg",
+        desc1: "Ombrelle di sambuco macerate a freddo con limoni biologici.",
+        desc2: "Zucchero di barbabietola sciolto a freddo.",
+        desc3: "Da diluire con acqua frizzante o vino bianco fresco.",
+        ingredients: "Infuso di sambuco (55%), zucchero, acido citrico."
+      },
+      {
+        id: 7,
+        name: "Cucchiaio in Noce",
+        price: 24.65,
+        weight: "90g",
+        origin: "Maggia",
+        batch: "Serie 50 pz",
+        expiry: "Illimitata",
+        image: "/src/assets/images/handmade_wooden_board_1796129739478.jpg",
+        fallbackImage: "/src/assets/images/handmade_wooden_board_1796129739478.jpg",
+        desc1: "Scolpito a mano con sgubbia e coltello nel legno di noce locale.",
+        desc2: "Manico ergonomico bilanciato per uso quotidiano.",
+        desc3: "Trattato esclusivamente con cera d'api naturale.",
+        ingredients: "Legno di noce ticinese."
+      },
+      {
+        id: 8,
+        name: "Set Regalo Valli Ticinesi",
+        price: 49.25,
+        weight: "950g",
+        origin: "Bellinzona",
+        batch: "Cassetta regalo",
+        expiry: "Variabile",
+        image: "/public/assets/aistudio/Product_render_of_sauce_jar_b2cf1746_d362fbfc.jpg",
+        fallbackImage: "/src/assets/images/artisanal_tomato_sauce_1796129739927.jpg",
+        desc1: "Scatola in cartone grezzo con selezione di tre eccellenze.",
+        desc2: "Include salsa ai peperoncini, miele di castagno e cucchiaio in noce.",
+        desc3: "Il regalo ideale per clienti e appassionati di cucina artigianale.",
+        ingredients: "Vedi singoli prodotti inclusi nel set."
+      }
+    ];
+
+    let carrello = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal-section').forEach((sec, idx) => {
+        sec.style.transitionDelay = `${(idx % 3) * 100 + 80}ms`;
+        observer.observe(sec);
+      });
+
+      window.addEventListener('scroll', () => {
+        if (window.innerWidth <= 768 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const scrollY = window.scrollY;
+        document.querySelectorAll('.floating-obj-1, .floating-obj-2').forEach(obj => {
+          obj.style.transform = `translateY(${scrollY * -0.15}px)`;
+        });
+      });
+    });
+
+    function aggiungiAlCarrello(nome, prezzo, qty = 1) {
+      const esistente = carrello.find(item => item.name === nome);
+      if (esistente) {
+        esistente.qty += qty;
+      } else {
+        carrello.push({ name: nome, price: prezzo, qty: qty });
+      }
+      aggiornaCarrelloUI();
+      toggleCarrello();
+    }
+
+    function aggiornaCarrelloUI() {
+      const countEl = document.getElementById('cart-count');
+      const itemsEl = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+
+      const totalCount = carrello.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = carrello.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      countEl.innerText = totalCount;
+      totalEl.innerText = 'CHF ' + totalPrice.toFixed(2);
+
+      if (carrello.length === 0) {
+        itemsEl.innerHTML = '<p class="corpo opacity-70">Il carrello è vuoto.</p>';
+      } else {
+        itemsEl.innerHTML = carrello.map(i => `
+          <div class="flex justify-between items-center py-3 filetto-b">
+            <div>
+              <div class="font-anton text-s" style="font-size: 16px;">${i.name}</div>
+              <div class="micro-label opacity-70">Qt: ${i.qty} × CHF ${i.price.toFixed(2)}</div>
+            </div>
+            <span class="font-anton text-s" style="font-size: 18px;">CHF ${(i.price * i.qty).toFixed(2)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function toggleCarrello() {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.style.display = drawer.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function apriScheda(idx) {
+      const p = prodottiData[idx];
+      const modal = document.getElementById('modal-scheda');
+      const content = document.getElementById('modal-content');
+
+      content.innerHTML = `
+        <div class="aspect-[4/5] overflow-hidden filetto-t filetto-b filetto-r filetto-l bg-[#D9BF9B]/20 flex items-center justify-center">
+          <img src="${p.image}" onerror="this.src='${p.fallbackImage}'" alt="${p.name}" class="w-full h-full object-cover">
+        </div>
+        <div>
+          <div class="micro-label text-[var(--mezzitono)] mb-2">Origine: ${p.origin} — ${p.batch}</div>
+          <h3 class="font-anton text-l mb-3">${p.name}</h3>
+          <div class="font-anton text-s mb-4" style="color: var(--accento);">CHF ${p.price.toFixed(2)}</div>
+          
+          <div class="space-y-2 corpo opacity-90 mb-6 text-xs">
+            <p>${p.desc1}</p>
+            <p>${p.desc2}</p>
+            <p>${p.desc3}</p>
+          </div>
+
+          <div class="space-y-2 mb-6 pt-4 filetto-t text-xs">
+            <div><span class="font-semibold uppercase tracking-wider">Ingredienti:</span> <span class="opacity-80">${p.ingredients}</span></div>
+            <div class="grid grid-cols-2 gap-4 mt-2">
+              <div><span class="font-semibold uppercase tracking-wider">Peso:</span> <span class="opacity-80">${p.weight}</span></div>
+              <div><span class="font-semibold uppercase tracking-wider">Scadenza:</span> <span class="opacity-80">${p.expiry}</span></div>
+            </div>
+          </div>
+
+          <div class="mb-6 pt-4 filetto-t">
+            <div class="micro-label font-semibold text-[var(--accento)] mb-3">Come si usa</div>
+            <div class="space-y-2 text-xs">
+              <div class="flex gap-3"><span class="font-anton text-[var(--accent0)]">01</span><span class="opacity-85">Aprire il vasetto a temperatura ambiente per liberare i profumi naturali.</span></div>
+              <div class="flex gap-3"><span class="font-anton text-[var(--accent0)]">02</span><span class="opacity-85">Abbinare a formaggi d'alpeggio ticinesi stagionati o carni bollite.</span></div>
+              <div class="flex gap-3"><span class="font-anton text-[var(--accent0)]">03</span><span class="opacity-85">Riporre in frigorifero dopo l'apertura e consumare entro trenta giorni.</span></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 pt-4 filetto-t">
+            <div class="flex items-center">
+              <button onclick="modificaQtyModal(-1)" class="w-10 h-10 filetto-t filetto-b filetto-r filetto-l font-bold flex items-center justify-center">-</button>
+              <span id="modal-qty" class="w-10 text-center font-anton text-s">1</span>
+              <button onclick="modificaQtyModal(1)" class="w-10 h-10 filetto-t filetto-b filetto-r filetto-l font-bold flex items-center justify-center">+</button>
+            </div>
+            <button onclick="aggiungiDalModal('${p.name}', ${p.price})" class="cta-accento flex-grow text-center">
+              Aggiungi al Carrello — CHF ${p.price.toFixed(2)}
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.style.display = 'flex';
+      window.currentModalProduct = p;
+      window.currentModalQty = 1;
+    }
+
+    function chiudiScheda() {
+      document.getElementById('modal-scheda').style.display = 'none';
+    }
+
+    function modificaQtyModal(delta) {
+      window.currentModalQty = Math.max(1, window.currentModalQty + delta);
+      document.getElementById('modal-qty').innerText = window.currentModalQty;
+    }
+
+    function aggiungiDalModal(nome, prezzo) {
+      aggiungiAlCarrello(nome, prezzo, window.currentModalQty);
+      chiudiScheda();
+    }
+
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const plusSpan = btn.querySelector('span:last-child');
+      if (content.style.display === 'block') {
+        content.style.display = 'none';
+        plusSpan.innerText = '+';
+      } else {
+        content.style.display = 'block';
+        plusSpan.innerText = '—';
+      }
+    }
+  </script>
+</body>
+</html>
