@@ -75,6 +75,7 @@ export interface Dictionary {
     voicesEyebrow: string;
     voicesTitle: string;
     testimonials: { quote: string; author: string; role: string; product: string }[];
+    story?: { title: string; paragraphs: string[] };
   };
   journal: {
     eyebrow: string;
@@ -178,19 +179,19 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       menuClose: 'Chiudi menu',
     },
     hero: {
-      eyebrow: 'Laboratorio artigianale · Bellinzona',
-      titlePart1: 'Raccogliamo, cuociamo, ',
-      titleHighlight: 'invasiamo',
-      titlePart2: ' in piccoli lotti.',
+      eyebrow: 'Bellinzona · dal 2019',
+      titlePart1: 'Il Ticino in dispensa: ',
+      titleHighlight: 'castagne, merlot e peperoncini',
+      titlePart2: ' cotti nel rame.',
       subtitle:
-        'Conserve tradizionali, salse di valle e oggetti in legno massello nati dall’incontro tra materie prime ticinesi e gesti antichi.',
+        'Conserve e salse di Davide ed Elena, da un laboratorio ai piedi di Castelgrande. Frutta e verdura da undici piccoli produttori, vasetti numerati a mano, in vendita ogni sabato al mercato di Bellinzona.',
       primaryCta: 'Esplora il catalogo',
       secondaryCta: 'Scopri il metodo',
-      stamp: 'Fatto a mano in Ticino',
+      stamp: 'Fatto a mano a Bellinzona',
       stats: [
-        { label: 'Lotti annuali', value: '9 collezioni' },
-        { label: 'Spedizione A-Post', value: '2–3 giorni CH' },
-        { label: 'Legno stagionato', value: '36 mesi' },
+        { label: 'Valli', value: '4 valli' },
+        { label: 'Produttori', value: '11 produttori' },
+        { label: 'Mercato', value: 'Ogni sabato a Bellinzona' },
       ],
     },
     home: {
@@ -290,28 +291,28 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       valleysTitle: 'Le valli dei nostri raccolti',
       valleys: [
         {
-          name: 'Monte Carasso · Bellinzona',
-          altitude: '320–550 m',
-          harvest: 'Peperoncini rossi',
-          note: 'Terrazzamenti a secco esposti a sud.',
-        },
-        {
-          name: 'Mendrisiotto & Coldrerio',
-          altitude: '290–420 m',
-          harvest: 'Fichi neri & Olivo',
-          note: 'Clima mite ideale per frutteti tardivi e olivi.',
-        },
-        {
-          name: 'Valle di Blenio',
+          name: 'Blenio',
           altitude: '650–900 m',
-          harvest: 'Castagne di selva',
-          note: 'Selvicoltura tradizionale e castagneti secolari.',
+          harvest: 'Castagne',
+          note: 'Castagneti secolari sopra Malvaglia; i frutti asciugano nella grà di famiglia.',
         },
         {
-          name: 'Vallemaggia & Verzasca',
+          name: 'Monte Carasso',
+          altitude: '320–550 m',
+          harvest: 'Peperoncini',
+          note: 'Terrazzamenti a secco sopra le vigne, raccolta a mano ogni settimana da settembre.',
+        },
+        {
+          name: 'Mendrisiotto',
+          altitude: '290–420 m',
+          harvest: 'Merlot e fichi',
+          note: 'Uva e fichi da una cantina familiare vicino a Mendrisio.',
+        },
+        {
+          name: 'Vallemaggia e Verzasca',
           altitude: '480–850 m',
-          harvest: 'Noce & Erbe alpine',
-          note: 'Legname stagionato tre anni e orti di montagna.',
+          harvest: 'Porcini, sambuco, noce',
+          note: 'Boschi e orti di montagna; il noce stagiona tre anni.',
         },
       ],
       voicesEyebrow: 'Voci dal territorio',
@@ -319,26 +320,33 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       testimonials: [
         {
           quote:
-            'La salsa ai peperoncini di Monte Carasso ha il profumo autentico del nostro sud. La abbiniamo ai formaggi d’alpeggio ogni domenica.',
-          author: 'Tiziano Bernasconi',
-          role: 'Ristoratore · Lugano',
-          product: 'Salsa ai Peperoncini di Bellinzona',
-        },
-        {
-          quote:
-            'Il tagliere in legno d’olivo arrivato da Coldrerio è un pezzo scultoreo. Dopo due anni d’uso quotidiano la venatura è ancora più calda.',
-          author: 'Elena Martignoni',
-          role: 'Architetta · Bellinzona',
-          product: "Tagliere in Legno d'Olivo",
-        },
-        {
-          quote:
-            'La confettura di castagne sul pane di segale è una colazione che riconcilia con l’autunno. Imballaggio curato e consegna puntualissima.',
-          author: 'Mattia Valli',
-          role: 'Agronomo · Locarno',
+            'Sul pane di segale la crema di castagne vale la colazione. Al grotto ne vendiamo più che di tiramisù.',
+          author: 'Marco Tami',
+          role: 'gestore di grotto · Lugano',
           product: 'Confettura di Castagne delle Valli',
         },
+        {
+          quote:
+            'I miei ospiti in Verzasca la chiedono al check-in. Ne ho ordinati dodici vasetti per Natale.',
+          author: 'Sara Respini',
+          role: 'titolare B&B · Verzasca',
+          product: 'Passata Rustica e Sambuco di Valle',
+        },
+        {
+          quote: 'La salsa ai peperoncini sulla polenta bramata: finita in due giorni.',
+          author: 'Luca Ghidossi',
+          role: 'panettiere · Locarno',
+          product: 'Salsa ai Peperoncini di Bellinzona',
+        },
       ],
+      story: {
+        title: 'Tutto è cominciato in una grà a Malvaglia',
+        paragraphs: [
+          "Nel 2018 Elena, agronoma di Malvaglia, ha ereditato la grà del nonno: l'essiccatoio in pietra dove le castagne asciugavano per settimane sopra la brace. Nessuno lo usava da vent'anni. Davide, allora cuoco in un grotto del Mendrisiotto, ci ha cucinato sopra la prima confettura.",
+          "Nell'autunno 2019 hanno invasato 120 vasetti e li hanno venduti in una mattina al mercato del sabato di Bellinzona. Oggi il laboratorio è in Via Cantonale 42, con due paioli di rame e una regola sola: niente che non si raccolga a meno di un'ora e mezza di strada.",
+          "Lavorano con undici piccoli produttori di quattro valli. Ogni vasetto porta il numero di lotto e il nome della valle: se la castagna è di Blenio, in etichetta c'è scritto Blenio.",
+        ],
+      },
     },
     journal: {
       eyebrow: 'Giornale di bottega',
@@ -394,7 +402,7 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
           a: 'Tutti i vasetti aperti vanno conservati in frigorifero tra 4°C e 6°C e consumati entro trenta giorni utilizzando sempre un cucchiaio pulito.',
         },
         {
-          q: 'Come si pulisce il tagliere in legno d’olivo?',
+          q: 'Come si pulisce il tagliere in legno di noce?',
           a: 'Lavare esclusivamente a mano con acqua tiepida e asciugare subito con un panno. Non inserire mai in lavastoviglie; nutrire due volte l’anno con poche gocce di olio di lino.',
         },
         {
@@ -409,7 +417,8 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       contactEmail: 'Indirizzo e-mail',
       contactMessage: 'Messaggio o prodotti richiesti',
       contactSubmit: 'Invia richiesta',
-      contactSuccess: 'Richiesta ricevuta. Ti risponderemo al più presto da Bellinzona.',
+      contactSuccess:
+        'Questo è un sito dimostrativo: nessun messaggio è stato inviato. Vuoi un sito così per la tua attività? Scrivici su sititicino.ch',
     },
     modal: {
       close: 'Chiudi',
@@ -484,19 +493,19 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       menuClose: 'Menü schliessen',
     },
     hero: {
-      eyebrow: 'Handwerksmanufaktur · Bellinzona',
-      titlePart1: 'Wir ernten, kochen und ',
-      titleHighlight: 'füllen ab',
-      titlePart2: ' in kleinen Losen.',
+      eyebrow: 'Bellinzona · seit 2019',
+      titlePart1: 'Das Tessin im Vorratsschrank: ',
+      titleHighlight: 'Kastanien, Merlot und Peperoncini',
+      titlePart2: ' im Kupferkessel gekocht.',
       subtitle:
-        'Traditionelle Konserven, Talsaucen und Massivholzobjekte aus der Verbindung von Tessiner Rohstoffen und alter Handwerkskunst.',
+        'Konserven und Saucen von Davide und Elena, aus einer Werkstatt am Fuss von Castelgrande. Obst und Gemüse von elf kleinen Produzenten, von Hand nummerierte Gläser, jeden Samstag auf dem Markt von Bellinzona.',
       primaryCta: 'Katalog entdecken',
       secondaryCta: 'Unsere Methode',
-      stamp: 'Handgemacht im Tessin',
+      stamp: 'Handgemacht in Bellinzona',
       stats: [
-        { label: 'Aktuelle Kollektion', value: '9 Produkte' },
-        { label: 'A-Post Versand', value: '2–3 Tage CH' },
-        { label: 'Holzreifung', value: '36 Monate' },
+        { label: 'Täler', value: '4 Täler' },
+        { label: 'Produzenten', value: '11 Produzenten' },
+        { label: 'Markt', value: 'Jeden Samstag in Bellinzona' },
       ],
     },
     home: {
@@ -596,28 +605,28 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       valleysTitle: 'Die Täler unserer Zutaten',
       valleys: [
         {
-          name: 'Monte Carasso · Bellinzona',
-          altitude: '320–550 m',
-          harvest: 'Rote Chilischoten',
-          note: 'Nach Süden ausgerichtete Trockenmauer-Terrassen.',
-        },
-        {
-          name: 'Mendrisiotto & Coldrerio',
-          altitude: '290–420 m',
-          harvest: 'Schwarze Feigen & Olivenholz',
-          note: 'Mildes Klima für Spätfeigen und alte Olivenhaine.',
-        },
-        {
-          name: 'Bleniotal',
+          name: 'Blenio',
           altitude: '650–900 m',
-          harvest: 'Waldkastanien',
-          note: 'Traditionelle Kastanienselven im oberen Tessin.',
+          harvest: 'Kastanien',
+          note: 'Jahrhundertealte Kastanienhaine oberhalb von Malvaglia; die Früchte trocknen in der familieneigenen Grà.',
         },
         {
-          name: 'Maggiatal & Verzasca',
+          name: 'Monte Carasso',
+          altitude: '320–550 m',
+          harvest: 'Peperoncini',
+          note: 'Trockenmauer-Terrassen oberhalb der Rebberge, von September an jede Woche von Hand geerntet.',
+        },
+        {
+          name: 'Mendrisiotto',
+          altitude: '290–420 m',
+          harvest: 'Merlot und Feigen',
+          note: 'Trauben und Feigen von einem Familienweingut bei Mendrisio.',
+        },
+        {
+          name: 'Vallemaggia und Verzasca',
           altitude: '480–850 m',
-          harvest: 'Nussbaum & Alpenkräuter',
-          note: 'Dreijährig luftgetrocknetes Holz und Berggärten.',
+          harvest: 'Steinpilze, Holunder, Walnuss',
+          note: 'Wälder und Berggärten; das Nussholz lagert drei Jahre.',
         },
       ],
       voicesEyebrow: 'Kundenstimmen',
@@ -625,26 +634,33 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       testimonials: [
         {
           quote:
-            'Die Chilisauce aus Monte Carasso trägt den echten Duft des Südens. Bei uns gehört sie jeden Sonntag zum Alpkäse.',
-          author: 'Tiziano Bernasconi',
-          role: 'Gastronom · Lugano',
+            'Auf Roggenbrot ist die Kastaniencreme das ganze Frühstück wert. Im Grotto verkaufen wir davon mehr als Tiramisù.',
+          author: 'Marco Tami',
+          role: 'Grotto-Wirt · Lugano',
           product: 'Bellinzona Chili-Sauce',
         },
         {
           quote:
-            'Das Olivenholzbrett aus Coldrerio ist ein kleines Kunstwerk. Nach zwei Jahren täglicher Nutzung wirkt die Maserung noch wärmer.',
-          author: 'Elena Martignoni',
-          role: 'Architektin · Bellinzona',
+            'Meine Gäste im Verzascatal fragen schon beim Check-in danach. Zwölf Gläser habe ich für Weihnachten bestellt.',
+          author: 'Sara Respini',
+          role: 'B&B-Inhaberin · Verzasca',
           product: 'Schneidebrett aus Olivenholz',
         },
         {
-          quote:
-            'Die Kastanienkonfitüre auf geröstetem Roggenbrot ist der Inbegriff des Herbstes. Sorgfältig verpackt und blitzschnell geliefert.',
-          author: 'Mattia Valli',
-          role: 'Agronom · Locarno',
+          quote: 'Die Peperoncini-Sauce auf Bramata-Polenta: in zwei Tagen leer.',
+          author: 'Luca Ghidossi',
+          role: 'Bäcker · Locarno',
           product: 'Blenio Kastanienkonfitüre',
         },
       ],
+      story: {
+        title: 'Alles begann in einer Grà in Malvaglia',
+        paragraphs: [
+          '2018 erbte Elena, Agronomin aus Malvaglia, die Grà ihres Grossvaters: das steinerne Dörrhaus, in dem die Kastanien wochenlang über der Glut trockneten. Seit zwanzig Jahren hatte es niemand mehr benutzt. Davide, damals Koch in einem Grotto im Mendrisiotto, kochte dort die erste Konfitüre.',
+          'Im Herbst 2019 füllten sie 120 Gläser ab und verkauften sie an einem Vormittag auf dem Samstagsmarkt von Bellinzona. Heute steht die Werkstatt an der Via Cantonale 42, mit zwei Kupferkesseln und einer einzigen Regel: nur, was weniger als anderthalb Stunden entfernt geerntet wird.',
+          'Sie arbeiten mit elf kleinen Produzenten aus vier Tälern. Jedes Glas trägt die Losnummer und den Namen des Tals: Stammt die Kastanie aus Blenio, steht Blenio auf dem Etikett.',
+        ],
+      },
     },
     journal: {
       eyebrow: 'Werkstatt-Journal',
@@ -715,7 +731,8 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       contactEmail: 'E-Mail-Adresse',
       contactMessage: 'Nachricht oder gewünschte Produkte',
       contactSubmit: 'Anfrage senden',
-      contactSuccess: 'Anfrage erhalten. Wir melden uns in Kürze aus Bellinzona bei Ihnen.',
+      contactSuccess:
+        'Dies ist eine Demo-Website: Es wurde keine Nachricht gesendet. Möchten Sie eine Website wie diese für Ihr Unternehmen? Schreiben Sie uns auf sititicino.ch',
     },
     modal: {
       close: 'Schliessen',
@@ -790,19 +807,19 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       menuClose: 'Fermer le menu',
     },
     hero: {
-      eyebrow: 'Atelier artisanal · Bellinzone',
-      titlePart1: 'Nous récoltons, cuisons et ',
-      titleHighlight: 'mettons en bocal',
-      titlePart2: ' en petits lots.',
+      eyebrow: 'Bellinzone · depuis 2019',
+      titlePart1: 'Le Tessin au garde-manger : ',
+      titleHighlight: 'châtaignes, merlot et piments',
+      titlePart2: ' cuits au chaudron de cuivre.',
       subtitle:
-        'Conserves traditionnelles, sauces de vallée et objets en bois massif nés de la rencontre entre matières premières tessinoises et gestes anciens.',
+        'Conserves et sauces de Davide et Elena, d’un atelier au pied de Castelgrande. Fruits et légumes de onze petits producteurs, bocaux numérotés à la main, en vente chaque samedi au marché de Bellinzone.',
       primaryCta: 'Explorer le catalogue',
       secondaryCta: 'Découvrir la méthode',
-      stamp: 'Fait main au Tessin',
+      stamp: 'Fait main à Bellinzone',
       stats: [
-        { label: 'Collection actuelle', value: '9 créations' },
-        { label: 'Poste A-Post', value: '2–3 jours CH' },
-        { label: 'Séchage du bois', value: '36 mois' },
+        { label: 'Vallées', value: '4 vallées' },
+        { label: 'Producteurs', value: '11 producteurs' },
+        { label: 'Marché', value: 'Chaque samedi à Bellinzone' },
       ],
     },
     home: {
@@ -902,28 +919,28 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       valleysTitle: 'Les vallées de nos récoltes',
       valleys: [
         {
-          name: 'Monte Carasso · Bellinzone',
-          altitude: '320–550 m',
-          harvest: 'Piments rouges',
-          note: 'Terrasses en pierre sèche exposées au sud.',
-        },
-        {
-          name: 'Mendrisiotto & Coldrerio',
-          altitude: '290–420 m',
-          harvest: 'Figues noires & Olivier',
-          note: 'Climat doux propice aux vergers tardifs et oliviers.',
-        },
-        {
-          name: 'Val di Blenio',
+          name: 'Blenio',
           altitude: '650–900 m',
-          harvest: 'Châtaignes de forêt',
-          note: 'Châtaigneraies centenaires de montagne.',
+          harvest: 'Châtaignes',
+          note: 'Châtaigneraies centenaires au-dessus de Malvaglia ; les fruits sèchent dans la grà de la famille.',
         },
         {
-          name: 'Vallemaggia & Verzasca',
+          name: 'Monte Carasso',
+          altitude: '320–550 m',
+          harvest: 'Piments',
+          note: 'Terrasses en pierres sèches au-dessus des vignes, récolte à la main chaque semaine dès septembre.',
+        },
+        {
+          name: 'Mendrisiotto',
+          altitude: '290–420 m',
+          harvest: 'Merlot et figues',
+          note: 'Raisin et figues d’une cave familiale près de Mendrisio.',
+        },
+        {
+          name: 'Vallemaggia et Verzasca',
           altitude: '480–850 m',
-          harvest: 'Noyer & Herbes alpines',
-          note: 'Bois séché trois ans à l’air et jardins d’altitude.',
+          harvest: 'Cèpes, sureau, noix',
+          note: 'Forêts et jardins de montagne ; le noyer sèche trois ans.',
         },
       ],
       voicesEyebrow: 'Témoignages',
@@ -931,26 +948,33 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       testimonials: [
         {
           quote:
-            'La sauce aux piments de Monte Carasso capture le parfum authentique du sud. Nous la servons chaque dimanche avec nos fromages d’alpage.',
-          author: 'Tiziano Bernasconi',
-          role: 'Restaurateur · Lugano',
+            'Sur du pain de seigle, la crème de châtaignes vaut à elle seule le petit-déjeuner. Au grotto, on en vend plus que de tiramisù.',
+          author: 'Marco Tami',
+          role: 'Gérant de grotto · Lugano',
           product: 'Sauce aux Piments de Bellinzone',
         },
         {
           quote:
-            'La planche en bois d’olivier venue de Coldrerio est sculpturale. Après deux ans d’usage quotidien, ses veines sont encore plus belles.',
-          author: 'Elena Martignoni',
-          role: 'Architecte · Bellinzone',
+            'Mes hôtes en Verzasca la réclament dès le check-in. J’en ai commandé douze bocaux pour Noël.',
+          author: 'Sara Respini',
+          role: 'Propriétaire de B&B · Verzasca',
           product: "Planche à Découper en Bois d'Olivier",
         },
         {
-          quote:
-            'La confiture de châtaignes sur du pain de seigle grillé est un petit-déjeuner d’automne parfait. Colis soigné et envoi rapide.',
-          author: 'Mattia Valli',
-          role: 'Agronome · Locarno',
+          quote: 'La sauce aux piments sur la polenta bramata : terminée en deux jours.',
+          author: 'Luca Ghidossi',
+          role: 'Boulanger · Locarno',
           product: 'Confiture de Châtaignes des Vallées',
         },
       ],
+      story: {
+        title: 'Tout a commencé dans une grà à Malvaglia',
+        paragraphs: [
+          'En 2018, Elena, agronome de Malvaglia, a hérité de la grà de son grand-père : le séchoir en pierre où les châtaignes séchaient des semaines au-dessus de la braise. Personne ne s’en servait depuis vingt ans. Davide, alors cuisinier dans un grotto du Mendrisiotto, y a cuisiné la première confiture.',
+          'À l’automne 2019, ils ont rempli 120 bocaux et les ont vendus en une matinée au marché du samedi de Bellinzone. Aujourd’hui l’atelier se trouve Via Cantonale 42, avec deux chaudrons de cuivre et une seule règle : rien qui ne soit récolté à plus d’une heure et demie de route.',
+          'Ils travaillent avec onze petits producteurs de quatre vallées. Chaque bocal porte le numéro de lot et le nom de la vallée : si la châtaigne vient de Blenio, l’étiquette dit Blenio.',
+        ],
+      },
     },
     journal: {
       eyebrow: 'Journal de l’atelier',
@@ -1021,7 +1045,8 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       contactEmail: 'Adresse e-mail',
       contactMessage: 'Message ou produits souhaités',
       contactSubmit: 'Envoyer la demande',
-      contactSuccess: 'Demande envoyée. Nous vous répondrons rapidement depuis Bellinzone.',
+      contactSuccess:
+        'Ceci est un site de démonstration : aucun message n’a été envoyé. Vous voulez un site comme celui-ci pour votre activité ? Écrivez-nous sur sititicino.ch',
     },
     modal: {
       close: 'Fermer',
@@ -1096,19 +1121,19 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       menuClose: 'Close menu',
     },
     hero: {
-      eyebrow: 'Artisanal workshop · Bellinzona',
-      titlePart1: 'Foraged, slow-cooked, and ',
-      titleHighlight: 'jarred',
-      titlePart2: ' in small batches.',
+      eyebrow: 'Bellinzona · since 2019',
+      titlePart1: 'Ticino in the pantry: ',
+      titleHighlight: 'chestnuts, merlot and chili peppers',
+      titlePart2: ' cooked in copper.',
       subtitle:
-        'Traditional valley sauces, fruit preserves, and solid hardwood utensils crafted from Ticino ingredients and time-honored methods.',
+        'Preserves and sauces by Davide and Elena, from a workshop at the foot of Castelgrande. Fruit and vegetables from eleven small growers, jars numbered by hand, on sale every Saturday at the Bellinzona market.',
       primaryCta: 'Explore catalog',
       secondaryCta: 'Our method',
-      stamp: 'Handmade in Ticino',
+      stamp: 'Handmade in Bellinzona',
       stats: [
-        { label: 'Seasonal range', value: '9 editions' },
-        { label: 'Swiss A-Post', value: '2–3 days CH' },
-        { label: 'Air-dried timber', value: '36 months' },
+        { label: 'Valleys', value: '4 valleys' },
+        { label: 'Growers', value: '11 growers' },
+        { label: 'Market', value: 'Every Saturday in Bellinzona' },
       ],
     },
     home: {
@@ -1208,28 +1233,28 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       valleysTitle: 'The valleys behind our ingredients',
       valleys: [
         {
-          name: 'Monte Carasso · Bellinzona',
-          altitude: '320–550 m',
-          harvest: 'Red chili peppers',
-          note: 'South-facing dry-stone mountain terraces.',
-        },
-        {
-          name: 'Mendrisiotto & Coldrerio',
-          altitude: '290–420 m',
-          harvest: 'Black figs & Olive wood',
-          note: 'Mild southern microclimate for late figs and groves.',
-        },
-        {
-          name: 'Blenio Valley',
+          name: 'Blenio',
           altitude: '650–900 m',
-          harvest: 'Forest chestnuts',
-          note: 'Centuries-old chestnut woodlands.',
+          harvest: 'Chestnuts',
+          note: 'Centuries-old chestnut groves above Malvaglia; the nuts dry in the family grà.',
+        },
+        {
+          name: 'Monte Carasso',
+          altitude: '320–550 m',
+          harvest: 'Chili peppers',
+          note: 'Dry-stone terraces above the vineyards, hand-picked every week from September.',
+        },
+        {
+          name: 'Mendrisiotto',
+          altitude: '290–420 m',
+          harvest: 'Merlot and figs',
+          note: 'Grapes and figs from a family-run cellar near Mendrisio.',
         },
         {
           name: 'Vallemaggia & Verzasca',
           altitude: '480–850 m',
-          harvest: 'Walnut & Alpine herbs',
-          note: 'Three-year air-dried timber and mountain plots.',
+          harvest: 'Porcini, elderberry, walnut',
+          note: 'Mountain woods and gardens; the walnut wood seasons for three years.',
         },
       ],
       voicesEyebrow: 'Customer voices',
@@ -1237,26 +1262,33 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       testimonials: [
         {
           quote:
-            'The Monte Carasso chili sauce captures the true warmth of southern Ticino. We serve it with aged alpine cheese every Sunday.',
-          author: 'Tiziano Bernasconi',
-          role: 'Restaurateur · Lugano',
+            'On rye bread, the chestnut spread is worth the whole breakfast. At the grotto we sell more of it than tiramisù.',
+          author: 'Marco Tami',
+          role: 'Grotto owner · Lugano',
           product: 'Bellinzona Chili Pepper Sauce',
         },
         {
           quote:
-            'The olive wood board from Coldrerio feels sculptural on the table. After two years of daily slicing, the grain looks even richer.',
-          author: 'Elena Martignoni',
-          role: 'Architect · Bellinzona',
+            'My guests in the Verzasca valley ask for it at check-in. I’ve ordered twelve jars for Christmas.',
+          author: 'Sara Respini',
+          role: 'B&B owner · Verzasca',
           product: 'Solid Olive Wood Carving Board',
         },
         {
-          quote:
-            'Blenio chestnut jam on toasted rye bread makes autumn mornings complete. Careful packing and fast Swiss delivery.',
-          author: 'Mattia Valli',
-          role: 'Agronomist · Locarno',
+          quote: 'The chili sauce on bramata polenta: gone in two days.',
+          author: 'Luca Ghidossi',
+          role: 'Baker · Locarno',
           product: 'Blenio Valley Chestnut Jam',
         },
       ],
+      story: {
+        title: 'It all began in a grà in Malvaglia',
+        paragraphs: [
+          'In 2018 Elena, an agronomist from Malvaglia, inherited her grandfather’s grà: the stone drying house where chestnuts dried for weeks over the embers. Nobody had used it for twenty years. Davide, then a cook at a grotto in the Mendrisiotto, cooked the first jam there.',
+          'In autumn 2019 they filled 120 jars and sold them in a single morning at the Saturday market in Bellinzona. Today the workshop is at Via Cantonale 42, with two copper kettles and one rule: nothing harvested more than an hour and a half away.',
+          'They work with eleven small growers from four valleys. Every jar carries its batch number and the name of the valley: if the chestnut comes from Blenio, the label says Blenio.',
+        ],
+      },
     },
     journal: {
       eyebrow: 'Workshop journal',
@@ -1327,7 +1359,8 @@ export const TRANSLATIONS: Record<Lang, Dictionary> = {
       contactEmail: 'Email address',
       contactMessage: 'Message or requested items',
       contactSubmit: 'Send inquiry',
-      contactSuccess: 'Inquiry received. We will reply shortly from Bellinzona.',
+      contactSuccess:
+        'This is a demo site: no message was sent. Want a site like this for your business? Write to us at sititicino.ch',
     },
     modal: {
       close: 'Close',

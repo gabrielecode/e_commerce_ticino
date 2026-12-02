@@ -111,6 +111,10 @@ export const Footer: React.FC<FooterProps> = ({ t, lang, onChangeLang, onNavigat
           <span>{t.footer.rights}</span>
           <span>{t.footer.madeIn}</span>
         </div>
+
+        <p className="mt-4 pt-4 border-t border-white/10 text-xs text-[#B7AB9C]">
+          Sito dimostrativo di Connect &amp; Create: prodotti e persone sono di fantasia.
+        </p>
       </div>
     </footer>
   );

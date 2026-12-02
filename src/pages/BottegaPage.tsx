@@ -1,11 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Dictionary } from '../i18n';
 
 interface BottegaPageProps {
   t: Dictionary;
 }
 
+const STORY_PHOTO_SRC = '/assets/aistudio/foto_gra_6958dc86.jpg';
+
 export const BottegaPage: React.FC<BottegaPageProps> = ({ t }) => {
+  const [storyPhotoFailed, setStoryPhotoFailed] = useState(false);
+  const showStoryPlaceholder = STORY_PHOTO_SRC.startsWith('[') || storyPhotoFailed;
+
   return (
     <div>
       {/* Story & Quote */}
@@ -38,6 +43,49 @@ export const BottegaPage: React.FC<BottegaPageProps> = ({ t }) => {
           </div>
         </div>
       </section>
+
+      {/* Optional History / Storia Section */}
+      {t.bottega.story && (
+        <section className="border-b border-custom">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 lg:py-16">
+            <h2
+              className="font-display font-bold text-3xl lg:text-5xl uppercase text-[#231C16] mb-8"
+              style={{ textWrap: 'balance' }}
+            >
+              {t.bottega.story.title}
+            </h2>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <div className="lg:col-span-7 grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {t.bottega.story.paragraphs.map((paragraph, index) => (
+                  <p key={index} className="text-sm sm:text-base text-[#3B3128] leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="w-full aspect-[4/3] border border-custom bg-[#EFE7D8] overflow-hidden">
+                  {showStoryPlaceholder ? (
+                    <div className="w-full h-full flex items-center justify-center p-6 text-center text-[#6C5D4F]">
+                      <span className="font-mono-tabular text-xs uppercase tracking-widest">
+                        [FOTO_GRA]
+                      </span>
+                    </div>
+                  ) : (
+                    <img
+                      src={STORY_PHOTO_SRC}
+                      alt={t.bottega.story.title}
+                      onError={() => setStoryPhotoFailed(true)}
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 4-Step Process on Dark Surface */}
       <section className="bg-[#1E1813] text-[#F6F1E7] border-b border-white/10">
